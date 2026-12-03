@@ -1,0 +1,235 @@
+{
+  "name": "Lingarr",
+  "repo": "lingarr/lingarr:latest",
+  "registry": "https://hub.docker.com/r/lingarr/lingarr",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:18080]",
+  "icon": null,
+  "category": "Media",
+  "project": null,
+  "support": null,
+  "readme_url": null,
+  "description": "Lingarr - AI subtitle translation server.",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "App Config",
+      "host": "/mnt/appdata/appdata/lingarr/config",
+      "container": "/app/config",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 18080/tcp",
+      "host": "18080",
+      "container": "8080",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "SONARR_URL",
+      "key": "SONARR_URL",
+      "value": "http://sonarr:8989",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "http://sonarr:8989"
+    },
+    {
+      "name": "SERVICE_TYPE",
+      "key": "SERVICE_TYPE",
+      "value": "libretranslate",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "libretranslate"
+    },
+    {
+      "name": "TARGET_LANGUAGES",
+      "key": "TARGET_LANGUAGES",
+      "value": "[{\"name\":\"Vietnamese\",\"code\":\"vi\"}]",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "[{\"name\":\"Vietnamese\",\"code\":\"vi\"}]"
+    },
+    {
+      "name": "RADARR_URL",
+      "key": "RADARR_URL",
+      "value": "http://radarr:7878",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "http://radarr:7878"
+    },
+    {
+      "name": "DB_CONNECTION",
+      "key": "DB_CONNECTION",
+      "value": "mysql",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "mysql"
+    },
+    {
+      "name": "RADARR_API_KEY",
+      "key": "RADARR_API_KEY",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "DB_HOST",
+      "key": "DB_HOST",
+      "value": "192.168.100.40",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "192.168.100.40"
+    },
+    {
+      "name": "DB_PORT",
+      "key": "DB_PORT",
+      "value": "3306",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "3306"
+    },
+    {
+      "name": "DB_USERNAME",
+      "key": "DB_USERNAME",
+      "value": "lingarr",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "lingarr"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "key": "DB_PASSWORD",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "MAX_CONCURRENT_JOBS",
+      "key": "MAX_CONCURRENT_JOBS",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "SONARR_API_KEY",
+      "key": "SONARR_API_KEY",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "DB_DATABASE",
+      "key": "DB_DATABASE",
+      "value": "lingarr_db",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "lingarr_db"
+    },
+    {
+      "name": "SOURCE_LANGUAGES",
+      "key": "SOURCE_LANGUAGES",
+      "value": "[{\"name\":\"English\",\"code\":\"en\"}]",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "[{\"name\":\"English\",\"code\":\"en\"}]"
+    },
+    {
+      "name": "APP_UID",
+      "key": "APP_UID",
+      "value": "1654",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1654"
+    },
+    {
+      "name": "ASPNETCORE_HTTP_PORTS",
+      "key": "ASPNETCORE_HTTP_PORTS",
+      "value": "8080",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8080"
+    },
+    {
+      "name": "DOTNET_RUNNING_IN_CONTAINER",
+      "key": "DOTNET_RUNNING_IN_CONTAINER",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "DOTNET_VERSION",
+      "key": "DOTNET_VERSION",
+      "value": "10.0.15",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "10.0.15"
+    },
+    {
+      "name": "ASPNET_VERSION",
+      "key": "ASPNET_VERSION",
+      "value": "10.0.15",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "10.0.15"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

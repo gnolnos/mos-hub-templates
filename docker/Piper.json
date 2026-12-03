@@ -1,0 +1,135 @@
+{
+  "name": "Piper",
+  "repo": "lscr.io/linuxserver/piper:latest",
+  "registry": "https://lscr.io/linuxserver",
+  "network": "bridge",
+  "custom_ip": "192.168.100.112",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:10200]",
+  "icon": null,
+  "category": "AI",
+  "project": null,
+  "support": null,
+  "readme_url": null,
+  "description": "Piper - local neural TTS (Wyoming protocol) for Home Assistant.",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/piper",
+      "container": "/config",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 10200/tcp",
+      "host": "10200",
+      "container": "10200",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "PIPER_LENGTH",
+      "key": "PIPER_LENGTH",
+      "value": "1.0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1.0"
+    },
+    {
+      "name": "PIPER_NOISE",
+      "key": "PIPER_NOISE",
+      "value": "0.667",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0.667"
+    },
+    {
+      "name": "PIPER_SPEAKER",
+      "key": "PIPER_SPEAKER",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "TCP_PORT_10200",
+      "key": "TCP_PORT_10200",
+      "value": "10200",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "10200"
+    },
+    {
+      "name": "PIPER_VOICE",
+      "key": "PIPER_VOICE",
+      "value": "en_US-lessac-medium",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "en_US-lessac-medium"
+    },
+    {
+      "name": "LOCAL_ONLY",
+      "key": "LOCAL_ONLY",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "PIPER_NOISEW",
+      "key": "PIPER_NOISEW",
+      "value": "0.333",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0.333"
+    },
+    {
+      "name": "NO_STREAMING",
+      "key": "NO_STREAMING",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "TMPDIR",
+      "key": "TMPDIR",
+      "value": "/run/piper-temp",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/run/piper-temp"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

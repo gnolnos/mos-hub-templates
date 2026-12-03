@@ -1,0 +1,75 @@
+{
+  "name": "Uptimekuma",
+  "repo": "louislam/uptime-kuma:2",
+  "registry": "https://hub.docker.com/r/louislam/uptime-kuma",
+  "network": "bridge",
+  "custom_ip": "192.168.100.28",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:3001]",
+  "icon": null,
+  "category": "Tools",
+  "project": "https://github.com/louislam/uptime-kuma",
+  "support": "https://github.com/louislam/uptime-kuma/issues",
+  "readme_url": "https://github.com/louislam/uptime-kuma#readme",
+  "description": "Uptime Kuma - self-hosted uptime monitoring.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "App Data",
+      "host": "/mnt/appdata/appdata/uptimekuma",
+      "container": "/app/data",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 3001/tcp",
+      "host": "3001",
+      "container": "3001",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TCP_PORT_3001",
+      "key": "TCP_PORT_3001",
+      "value": "3001",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "3001"
+    },
+    {
+      "name": "UPTIME_KUMA_ENABLE_EMBEDDED_MARIADB",
+      "key": "UPTIME_KUMA_ENABLE_EMBEDDED_MARIADB",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "UPTIME_KUMA_IS_CONTAINER",
+      "key": "UPTIME_KUMA_IS_CONTAINER",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

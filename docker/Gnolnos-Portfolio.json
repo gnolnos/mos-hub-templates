@@ -1,0 +1,115 @@
+{
+  "name": "Gnolnos Portfolio",
+  "repo": "gnolnos/my-portfolio:latest",
+  "registry": "https://hub.docker.com/r/gnolnos/my-portfolio",
+  "network": "bridge",
+  "custom_ip": "192.168.100.159",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:80]",
+  "icon": null,
+  "category": "Hosting",
+  "project": "https://github.com/gnolnos/gnolnos-Portfolio",
+  "support": "https://github.com/gnolnos/gnolnos-Portfolio/issues",
+  "readme_url": "https://github.com/gnolnos/gnolnos-Portfolio#readme",
+  "description": "Gnolnos Personal Portfolio - static React/Vite/Tailwind site served by Nginx.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Usr Share Nginx Html Data",
+      "host": "/mnt/appdata/appdata/gnolnos-portfolio",
+      "container": "/usr/share/nginx/html/data",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 80/tcp",
+      "host": "80",
+      "container": "80",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "NGINX_VERSION",
+      "key": "NGINX_VERSION",
+      "value": "1.29.3",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1.29.3"
+    },
+    {
+      "name": "PKG_RELEASE",
+      "key": "PKG_RELEASE",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "Community_Applications_Conversion",
+      "key": "Community_Applications_Conversion",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "TCP_PORT_80",
+      "key": "TCP_PORT_80",
+      "value": "80",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "80"
+    },
+    {
+      "name": "DYNPKG_RELEASE",
+      "key": "DYNPKG_RELEASE",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "NJS_VERSION",
+      "key": "NJS_VERSION",
+      "value": "0.9.4",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0.9.4"
+    },
+    {
+      "name": "NJS_RELEASE",
+      "key": "NJS_RELEASE",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

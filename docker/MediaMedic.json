@@ -1,0 +1,55 @@
+{
+  "name": "Mediamedic",
+  "repo": "ghcr.io/bmj812/mediamedic:latest",
+  "registry": "https://ghcr.io/bmj812",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8787]",
+  "icon": null,
+  "category": "Media",
+  "project": null,
+  "support": null,
+  "readme_url": null,
+  "description": "MediaMedic - Library health & metadata maintenance tool.",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/MediaMedic",
+      "container": "/config",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8787/tcp",
+      "host": "8787",
+      "container": "8787",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "NODE_ENV",
+      "key": "NODE_ENV",
+      "value": "production",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "production"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

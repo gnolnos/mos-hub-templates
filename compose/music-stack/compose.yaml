@@ -1,0 +1,33 @@
+# =====================================================================
+# MUSIC-STACK - Music Assistant + Bgutil yt-dlp POT provider
+#   MA quản lý thư viện nhạc (tích hợp Home Assistant); Bgutil cung cấp
+#   YouTube transcription (POT) qua yt-dlp.
+# =====================================================================
+networks:
+  music-net:
+    driver: bridge
+
+services:
+  music-assistant:
+    image: ghcr.io/music-assistant/server:latest
+    container_name: music-assistant
+    restart: unless-stopped
+    privileged: true
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    volumes:
+      - /mnt/appdata/appdata/musicassistant/config:/data
+      - /mnt/remotes/musics:/media
+    ports:
+      - "8095:8095"
+    networks: [music-net]
+
+  bgutil:
+    image: brainicism/bgutil-ytdlp-pot-provider:1.3.2
+    container_name: bgutil-provider
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    ports:
+      - "4416:4416"
+    networks: [music-net]

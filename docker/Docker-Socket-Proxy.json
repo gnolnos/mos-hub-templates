@@ -1,0 +1,647 @@
+{
+  "name": "Docker Socket Proxy",
+  "repo": "lscr.io/linuxserver/socket-proxy:latest",
+  "registry": "https://lscr.io/linuxserver",
+  "network": "bridge",
+  "custom_ip": "172.17.0.2",
+  "default_shell": "bash",
+  "privileged": true,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:2375]",
+  "icon": null,
+  "category": "Dev",
+  "project": "https://github.com/Tecnativa/docker-socket-proxy",
+  "support": "https://github.com/Tecnativa/docker-socket-proxy/issues",
+  "readme_url": "https://github.com/Tecnativa/docker-socket-proxy#readme",
+  "description": "Docker Socket Proxy - secure Docker API exposure for containers.",
+  "donate": null,
+  "requires": null,
+  "paths": [],
+  "ports": [
+    {
+      "name": "Port 2375/tcp",
+      "host": "2375",
+      "container": "2375",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "AUTH",
+      "key": "AUTH",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "CONTAINERS",
+      "key": "CONTAINERS",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "DISTRIBUTION",
+      "key": "DISTRIBUTION",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "EXEC",
+      "key": "EXEC",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "NODES",
+      "key": "NODES",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "ALLOW_STOP",
+      "key": "ALLOW_STOP",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "EVENTS",
+      "key": "EVENTS",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "SECRETS",
+      "key": "SECRETS",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "SYSTEM",
+      "key": "SYSTEM",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "TASKS",
+      "key": "TASKS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "DISABLE_IPV6",
+      "key": "DISABLE_IPV6",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "VOLUMES",
+      "key": "VOLUMES",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "NETWORKS",
+      "key": "NETWORKS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "SWARM",
+      "key": "SWARM",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LOG_LEVEL",
+      "key": "LOG_LEVEL",
+      "value": "info",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "info"
+    },
+    {
+      "name": "ALLOW_RESTARTS",
+      "key": "ALLOW_RESTARTS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "CONFIGS",
+      "key": "CONFIGS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "INFO",
+      "key": "INFO",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "ALLOW_START",
+      "key": "ALLOW_START",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "COMMIT",
+      "key": "COMMIT",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "IMAGES",
+      "key": "IMAGES",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "SERVICES",
+      "key": "SERVICES",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "SESSION",
+      "key": "SESSION",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "VERSION",
+      "key": "VERSION",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "POST",
+      "key": "POST",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "PING",
+      "key": "PING",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "BUILD",
+      "key": "BUILD",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "PLUGINS",
+      "key": "PLUGINS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "ALLOW_ARCHIVE",
+      "key": "ALLOW_ARCHIVE",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "ALLOW_CHANGES",
+      "key": "ALLOW_CHANGES",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "ALLOW_EXPORT",
+      "key": "ALLOW_EXPORT",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "ALLOW_LOGS",
+      "key": "ALLOW_LOGS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "ALLOW_PAUSE",
+      "key": "ALLOW_PAUSE",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "ALLOW_TOP",
+      "key": "ALLOW_TOP",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "ALLOW_UNPAUSE",
+      "key": "ALLOW_UNPAUSE",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "SOCKET_PATH",
+      "key": "SOCKET_PATH",
+      "value": "/var/run/docker.sock",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/var/run/docker.sock"
+    },
+    {
+      "name": "LIBPOD_ALLOW_PAUSE",
+      "key": "LIBPOD_ALLOW_PAUSE",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_ALLOW_POD_PAUSE",
+      "key": "LIBPOD_ALLOW_POD_PAUSE",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_ALLOW_POD_RESTARTS",
+      "key": "LIBPOD_ALLOW_POD_RESTARTS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_ALLOW_POD_START",
+      "key": "LIBPOD_ALLOW_POD_START",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_ALLOW_POD_STOP",
+      "key": "LIBPOD_ALLOW_POD_STOP",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_ALLOW_POD_UNPAUSE",
+      "key": "LIBPOD_ALLOW_POD_UNPAUSE",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_ALLOW_RESTARTS",
+      "key": "LIBPOD_ALLOW_RESTARTS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_ALLOW_START",
+      "key": "LIBPOD_ALLOW_START",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_ALLOW_STOP",
+      "key": "LIBPOD_ALLOW_STOP",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_ALLOW_UNPAUSE",
+      "key": "LIBPOD_ALLOW_UNPAUSE",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_CONTAINERS",
+      "key": "LIBPOD_CONTAINERS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_EVENTS",
+      "key": "LIBPOD_EVENTS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_EXEC",
+      "key": "LIBPOD_EXEC",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_GENERATE",
+      "key": "LIBPOD_GENERATE",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_IMAGES",
+      "key": "LIBPOD_IMAGES",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_INFO",
+      "key": "LIBPOD_INFO",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_MANIFESTS",
+      "key": "LIBPOD_MANIFESTS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_NETWORKS",
+      "key": "LIBPOD_NETWORKS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_PING",
+      "key": "LIBPOD_PING",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "LIBPOD_PLAY",
+      "key": "LIBPOD_PLAY",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_PODS",
+      "key": "LIBPOD_PODS",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_SECRETS",
+      "key": "LIBPOD_SECRETS",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "LIBPOD_SYSTEM",
+      "key": "LIBPOD_SYSTEM",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "LIBPOD_VERSION",
+      "key": "LIBPOD_VERSION",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "LIBPOD_VOLUMES",
+      "key": "LIBPOD_VOLUMES",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

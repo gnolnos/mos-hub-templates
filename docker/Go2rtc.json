@@ -1,0 +1,112 @@
+{
+  "name": "Go2Rtc",
+  "repo": "alexxit/go2rtc:latest",
+  "registry": "https://hub.docker.com/r/alexxit/go2rtc",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": true,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:1984]",
+  "icon": null,
+  "category": "Media",
+  "project": "https://github.com/AlexxIT/go2rtc",
+  "support": "https://github.com/AlexxIT/go2rtc/issues",
+  "readme_url": "https://github.com/AlexxIT/go2rtc#readme",
+  "description": "go2rtc - zero-config camera/UVC/RTSP streaming with WebRTC.",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config Go2Rtc.Yaml",
+      "host": "/mnt/appdata/appdata/go2rtc/go2rtc.yaml",
+      "container": "/config/go2rtc.yaml",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 1984/tcp",
+      "host": "1984",
+      "container": "1984",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 8554/tcp",
+      "host": "8554",
+      "container": "8554",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 8555/tcp",
+      "host": "8555",
+      "container": "8555",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 8555/udp",
+      "host": "8555",
+      "container": "8555",
+      "protocol": "udp",
+      "description": "",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "UDP_PORT_8555",
+      "key": "UDP_PORT_8555",
+      "value": "8555",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8555"
+    },
+    {
+      "name": "TCP_PORT_1984",
+      "key": "TCP_PORT_1984",
+      "value": "1984",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1984"
+    },
+    {
+      "name": "TCP_PORT_8554",
+      "key": "TCP_PORT_8554",
+      "value": "8554",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8554"
+    },
+    {
+      "name": "TCP_PORT_8555",
+      "key": "TCP_PORT_8555",
+      "value": "8555",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8555"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

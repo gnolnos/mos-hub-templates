@@ -1,0 +1,88 @@
+# =====================================================================
+# VOICE-STACK - Home Assistant voice: Piper TTS + Vietnamese ASR + openWakeWord
+#   piper and wyoming-asr are main services; their FastAPI REST sidecars
+#   use network_mode: container (tie lifecycle to the parent).
+# =====================================================================
+networks:
+  voice-net:
+    driver: bridge
+
+services:
+  piper:
+    image: lscr.io/linuxserver/piper:latest
+    container_name: piper
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - PIPER_VOICE=en_US-lessac-medium
+      - PIPER_LENGTH=1.0
+      - PIPER_NOISE=0.667
+      - PIPER_SPEAKER=0
+      - PUID=99
+      - PGID=100
+    volumes:
+      - /mnt/appdata/appdata/piper:/config
+    ports:
+      - "10200:10200"
+    networks: [voice-net]
+
+  wyoming-asr:
+    image: gnolnos/wyoming-vietnamese-asr:latest
+    container_name: wyoming-vietnamese-asr
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - MODE=wyoming
+      - PROVIDER=cpu
+      - HF_MODEL_ID=hynt/Zipformer-30M-RNNT-6000h
+      - NUM_THREADS=4
+      - SERVER_PORT=10301
+      - API_PORT=8090
+    volumes:
+      - /mnt/appdata/appdata/vietnamese-asr:/app/model
+    ports:
+      - "10301:10301"
+      - "8090:8090"
+    networks: [voice-net]
+
+  openwakeword:
+    image: rhasspy/wyoming-openwakeword:latest
+    container_name: openwakeword
+    restart: unless-stopped
+    command: --preload-model ok_nabu
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    ports:
+      - "10400:10400"
+    networks: [voice-net]
+
+  # ---- FastAPI REST sidecar (ties to wyoming-asr parent) ----
+  asr-rest:
+    image: gnolnos/wyoming-vietnamese-asr:latest
+    container_name: fastapi-vietnamese-asr
+    restart: unless-stopped
+    network_mode: "service:wyoming-asr"
+    depends_on:
+      - wyoming-asr
+    environment:
+      - MODE=fastapi
+      - PROVIDER=cpu
+      - HF_MODEL_ID=hynt/Zipformer-30M-RNNT-6000h
+      - NUM_THREADS=4
+      - API_PORT=8090
+
+  # ---- Piper FastAPI REST bridge (ties to piper parent) ----
+  piper-rest:
+    image: gnolnos/piper-fastapi-wrapper:latest
+    container_name: piper-fastapi-wrapper
+    restart: unless-stopped
+    network_mode: "service:piper"
+    depends_on:
+      - piper
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - PIPER_HOST=piper
+      - PIPER_PORT=10200
+      - VOICE_LANGUAGES=vi,vi_VN
+      - API_HOST=0.0.0.0
+      - API_PORT=5002

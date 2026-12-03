@@ -1,0 +1,8 @@
+{
+  "name": "Voice Stack",
+  "description": "Home Assistant voice stack: Piper TTS + Wyoming Vietnamese ASR + openWakeWord + 2 FastAPI REST sidecar. Sidecar d\u00f9ng network_mode: container \u0111\u1ec3 g\u1eafn v\u00f2ng \u0111\u1eddi app m\u1eb9.",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/voice-stack.png",
+  "webui": "http://{IP}:8090/docs",
+  "category": "[\"AI\"]",
+  "readme_url": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/../README.md"
+}

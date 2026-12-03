@@ -1,0 +1,445 @@
+{
+  "name": "Homarr",
+  "repo": "ghcr.io/homarr-labs/homarr:latest",
+  "registry": "https://ghcr.io/homarr-labs",
+  "network": "bridge",
+  "custom_ip": "172.17.0.4",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:7575]",
+  "icon": null,
+  "category": "Tools",
+  "project": "https://github.com/homarr-labs/homarr",
+  "support": "https://github.com/homarr-labs/homarr/issues",
+  "readme_url": "https://github.com/homarr-labs/homarr#readme",
+  "description": "homarr - customizable dashboard for your home lab.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Appdata",
+      "host": "/mnt/appdata/appdata/homarr/appdata",
+      "container": "/appdata",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 10004/tcp",
+      "host": "10004",
+      "container": "7575",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "AUTH_LDAP_GROUP_CLASS",
+      "key": "AUTH_LDAP_GROUP_CLASS",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "DB_MIGRATIONS_DISABLED",
+      "key": "DB_MIGRATIONS_DISABLED",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "AUTH_OIDC_GROUPS_ATTRIBUTE",
+      "key": "AUTH_OIDC_GROUPS_ATTRIBUTE",
+      "value": "groups",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "groups"
+    },
+    {
+      "name": "DB_DRIVER",
+      "key": "DB_DRIVER",
+      "value": "better-sqlite3",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "better-sqlite3"
+    },
+    {
+      "name": "AUTH_LDAP_USERNAME_ATTRIBUTE",
+      "key": "AUTH_LDAP_USERNAME_ATTRIBUTE",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "AUTH_OIDC_CLIENT_NAME",
+      "key": "AUTH_OIDC_CLIENT_NAME",
+      "value": "Authelia",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "Authelia"
+    },
+    {
+      "name": "AUTH_OIDC_AUTO_LOGIN",
+      "key": "AUTH_OIDC_AUTO_LOGIN",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "AUTH_OIDC_SCOPE_OVERWRITE",
+      "key": "AUTH_OIDC_SCOPE_OVERWRITE",
+      "value": "openid email profile groups",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "openid email profile groups"
+    },
+    {
+      "name": "AUTH_OIDC_NAME_ATTRIBUTE_OVERWRITE",
+      "key": "AUTH_OIDC_NAME_ATTRIBUTE_OVERWRITE",
+      "value": "preferred_username",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "preferred_username"
+    },
+    {
+      "name": "AUTH_OIDC_ENABLE_DANGEROUS_ACCOUNT_LINKING",
+      "key": "AUTH_OIDC_ENABLE_DANGEROUS_ACCOUNT_LINKING",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "AUTH_OIDC_FORCE_USERINFO",
+      "key": "AUTH_OIDC_FORCE_USERINFO",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "AUTH_OIDC_ENABLE_DANGEROUS_CREDENTIALS_LINKING",
+      "key": "AUTH_OIDC_ENABLE_DANGEROUS_CREDENTIALS_LINKING",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "DOCKER_PORTS",
+      "key": "DOCKER_PORTS",
+      "value": "2375",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "2375"
+    },
+    {
+      "name": "AUTH_SESSION_EXPIRY_TIME",
+      "key": "AUTH_SESSION_EXPIRY_TIME",
+      "value": "30d",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "30d"
+    },
+    {
+      "name": "AUTH_LDAP_BIND_DN",
+      "key": "AUTH_LDAP_BIND_DN",
+      "value": "UID=authelia,OU=people,DC=sonlong,DC=name,DC=vn",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "UID=authelia,OU=people,DC=sonlong,DC=name,DC=vn"
+    },
+    {
+      "name": "AUTH_LDAP_GROUP_MEMBER_USER_ATTRIBUTE",
+      "key": "AUTH_LDAP_GROUP_MEMBER_USER_ATTRIBUTE",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "AUTH_OIDC_CLIENT_SECRET",
+      "key": "AUTH_OIDC_CLIENT_SECRET",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "DB_URL",
+      "key": "DB_URL",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "DB_HOST",
+      "key": "DB_HOST",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "AUTH_LDAP_URI",
+      "key": "AUTH_LDAP_URI",
+      "value": "ldap://192.168.100.212:3890",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "ldap://192.168.100.212:3890"
+    },
+    {
+      "name": "DB_NAME",
+      "key": "DB_NAME",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "DB_PASSWORD",
+      "key": "DB_PASSWORD",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "SECRET_ENCRYPTION_KEY",
+      "key": "SECRET_ENCRYPTION_KEY",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "AUTH_PROVIDERS",
+      "key": "AUTH_PROVIDERS",
+      "value": "oidc,ldap,credentials",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "oidc,ldap,credentials"
+    },
+    {
+      "name": "AUTH_LDAP_USER_MAIL_ATTRIBUTE",
+      "key": "AUTH_LDAP_USER_MAIL_ATTRIBUTE",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "AUTH_LDAP_SEARCH_SCOPE",
+      "key": "AUTH_LDAP_SEARCH_SCOPE",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "AUTH_LDAP_GROUP_FILTER_EXTRA_ARG",
+      "key": "AUTH_LDAP_GROUP_FILTER_EXTRA_ARG",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "AUTH_OIDC_ISSUER",
+      "key": "AUTH_OIDC_ISSUER",
+      "value": "https://auth.sonlong.name.vn",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "https://auth.sonlong.name.vn"
+    },
+    {
+      "name": "AUTH_OIDC_CLIENT_ID",
+      "key": "AUTH_OIDC_CLIENT_ID",
+      "value": "CHuvvLc2keymp60DNZqKW88RnqZatrlcpjsrwGAy714Af9PlvQET3E6lkJ4gFcDF",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "CHuvvLc2keymp60DNZqKW88RnqZatrlcpjsrwGAy714Af9PlvQET3E6lkJ4gFcDF"
+    },
+    {
+      "name": "AUTH_LOGOUT_REDIRECT_URL",
+      "key": "AUTH_LOGOUT_REDIRECT_URL",
+      "value": "https://auth.sonlong.name.vn/logout",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "https://auth.sonlong.name.vn/logout"
+    },
+    {
+      "name": "AUTH_LDAP_BASE",
+      "key": "AUTH_LDAP_BASE",
+      "value": "dc=sonlong,dc=name,dc=vn",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "dc=sonlong,dc=name,dc=vn"
+    },
+    {
+      "name": "AUTH_LDAP_BIND_PASSWORD",
+      "key": "AUTH_LDAP_BIND_PASSWORD",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "AUTH_LDAP_USERNAME_FILTER_EXTRA_ARG",
+      "key": "AUTH_LDAP_USERNAME_FILTER_EXTRA_ARG",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "DB_PORT",
+      "key": "DB_PORT",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "DOCKER_HOSTNAMES",
+      "key": "DOCKER_HOSTNAMES",
+      "value": "localhost,10.15.9.2",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "localhost,10.15.9.2"
+    },
+    {
+      "name": "AUTH_LDAP_GROUP_MEMBER_ATTRIBUTE",
+      "key": "AUTH_LDAP_GROUP_MEMBER_ATTRIBUTE",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "DB_USER",
+      "key": "DB_USER",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "DB_DIALECT",
+      "key": "DB_DIALECT",
+      "value": "sqlite",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "sqlite"
+    },
+    {
+      "name": "REDIS_IS_EXTERNAL",
+      "key": "REDIS_IS_EXTERNAL",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "NODE_ENV",
+      "key": "NODE_ENV",
+      "value": "production",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "production"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

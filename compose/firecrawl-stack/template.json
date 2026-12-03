@@ -1,0 +1,8 @@
+{
+  "name": "Firecrawl Stack",
+  "description": "Firecrawl backend dependencies: Postgres + Redis + RabbitMQ + Playwright. App ch\u00ednh firecrawl ch\u01b0a n\u1eb1m trong stack n\u00e0y.",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/firecrawl-stack.png",
+  "webui": "http://{IP}:15672/",
+  "category": "[\"AI\"]",
+  "readme_url": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/../README.md"
+}

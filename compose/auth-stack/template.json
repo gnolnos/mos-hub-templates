@@ -1,0 +1,8 @@
+{
+  "name": "Auth Stack",
+  "description": "LLDAP + Authelia + Authelia Admin Control Panel cho SSO/2FA. LLDAP n\u00f3i chuy\u1ec7n v\u1edbi MariaDB (192.168.100.40:3306). Caddy-Modular th\u01b0\u1eddng \u0111\u1ee9ng ngo\u00e0i l\u00e0m reverse proxy.",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/auth-stack.png",
+  "webui": "http://{IP}:9091/",
+  "category": "[\"Hosting\"]",
+  "readme_url": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/../README.md"
+}

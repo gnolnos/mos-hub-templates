@@ -1,0 +1,215 @@
+{
+  "name": "Searxng",
+  "repo": "searxng/searxng:latest",
+  "registry": "https://hub.docker.com/r/searxng/searxng",
+  "network": "bridge",
+  "custom_ip": "192.168.100.110",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8080]",
+  "icon": null,
+  "category": "Tools",
+  "project": "https://github.com/searxng/searxng",
+  "support": "https://github.com/searxng/searxng/issues",
+  "readme_url": "https://github.com/searxng/searxng#readme",
+  "description": "SearXNG - privacy-respecting metasearch engine.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Etc Searxng",
+      "host": "/mnt/appdata/appdata/searxng",
+      "container": "/etc/searxng",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8080/tcp",
+      "host": "8080",
+      "container": "8080",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TCP_PORT_8080",
+      "key": "TCP_PORT_8080",
+      "value": "8080",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8080"
+    },
+    {
+      "name": "INSTANCE_NAME",
+      "key": "INSTANCE_NAME",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "SSL_CERT_DIR",
+      "key": "SSL_CERT_DIR",
+      "value": "/etc/ssl/certs",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/etc/ssl/certs"
+    },
+    {
+      "name": "SSL_CERT_FILE",
+      "key": "SSL_CERT_FILE",
+      "value": "/etc/ssl/certs/ca-certificates.crt",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/etc/ssl/certs/ca-certificates.crt"
+    },
+    {
+      "name": "HISTFILE",
+      "key": "HISTFILE",
+      "value": "/dev/null",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/dev/null"
+    },
+    {
+      "name": "__SEARXNG_CONFIG_PATH",
+      "key": "__SEARXNG_CONFIG_PATH",
+      "value": "/etc/searxng",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/etc/searxng"
+    },
+    {
+      "name": "__SEARXNG_DATA_PATH",
+      "key": "__SEARXNG_DATA_PATH",
+      "value": "/var/cache/searxng",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/var/cache/searxng"
+    },
+    {
+      "name": "__SEARXNG_VERSION",
+      "key": "__SEARXNG_VERSION",
+      "value": "2026.12.1-21ec6283b",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "2026.12.1-21ec6283b"
+    },
+    {
+      "name": "__SEARXNG_SETTINGS_PATH",
+      "key": "__SEARXNG_SETTINGS_PATH",
+      "value": "/etc/searxng/settings.yml",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/etc/searxng/settings.yml"
+    },
+    {
+      "name": "GRANIAN_PROCESS_NAME",
+      "key": "GRANIAN_PROCESS_NAME",
+      "value": "searxng",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "searxng"
+    },
+    {
+      "name": "GRANIAN_INTERFACE",
+      "key": "GRANIAN_INTERFACE",
+      "value": "wsgi",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "wsgi"
+    },
+    {
+      "name": "GRANIAN_HOST",
+      "key": "GRANIAN_HOST",
+      "value": "::",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "::"
+    },
+    {
+      "name": "GRANIAN_PORT",
+      "key": "GRANIAN_PORT",
+      "value": "8080",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8080"
+    },
+    {
+      "name": "GRANIAN_WEBSOCKETS",
+      "key": "GRANIAN_WEBSOCKETS",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "GRANIAN_BLOCKING_THREADS",
+      "key": "GRANIAN_BLOCKING_THREADS",
+      "value": "4",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "4"
+    },
+    {
+      "name": "GRANIAN_WORKERS_KILL_TIMEOUT",
+      "key": "GRANIAN_WORKERS_KILL_TIMEOUT",
+      "value": "30s",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "30s"
+    },
+    {
+      "name": "GRANIAN_BLOCKING_THREADS_IDLE_TIMEOUT",
+      "key": "GRANIAN_BLOCKING_THREADS_IDLE_TIMEOUT",
+      "value": "5m",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "5m"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

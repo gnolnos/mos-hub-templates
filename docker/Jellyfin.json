@@ -1,0 +1,226 @@
+{
+  "name": "Jellyfin",
+  "repo": "jellyfin/jellyfin:latest",
+  "registry": "https://hub.docker.com/r/jellyfin/jellyfin",
+  "network": "bridge",
+  "custom_ip": "192.168.100.96",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8096]",
+  "icon": null,
+  "category": "Media",
+  "project": "https://github.com/jellyfin/jellyfin",
+  "support": "https://github.com/jellyfin/jellyfin/issues",
+  "readme_url": "https://github.com/jellyfin/jellyfin#readme",
+  "description": "Jellyfin - The Free Software Media System.",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/Jellyfin",
+      "container": "/config",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Data Movies",
+      "host": "/mnt/user/Migration_Zone/media/videos/Movies",
+      "container": "/data/movies",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Data Tvshows",
+      "host": "/mnt/user/Migration_Zone/media/videos/TVShows",
+      "container": "/data/tvshows",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8096/tcp",
+      "host": "8096",
+      "container": "8096",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TCP_PORT_8920",
+      "key": "TCP_PORT_8920",
+      "value": "8920",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8920"
+    },
+    {
+      "name": "UDP_PORT_7359",
+      "key": "UDP_PORT_7359",
+      "value": "7359",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "7359"
+    },
+    {
+      "name": "JELLYFIN_PublishedServerUrl",
+      "key": "JELLYFIN_PublishedServerUrl",
+      "value": "192.168.0.5",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "192.168.0.5"
+    },
+    {
+      "name": "TCP_PORT_8096",
+      "key": "TCP_PORT_8096",
+      "value": "8096",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8096"
+    },
+    {
+      "name": "UDP_PORT_1900",
+      "key": "UDP_PORT_1900",
+      "value": "1900",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1900"
+    },
+    {
+      "name": "HEALTHCHECK_URL",
+      "key": "HEALTHCHECK_URL",
+      "value": "http://localhost:8096/health",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "http://localhost:8096/health"
+    },
+    {
+      "name": "JELLYFIN_DATA_DIR",
+      "key": "JELLYFIN_DATA_DIR",
+      "value": "/config",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/config"
+    },
+    {
+      "name": "JELLYFIN_CACHE_DIR",
+      "key": "JELLYFIN_CACHE_DIR",
+      "value": "/cache",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/cache"
+    },
+    {
+      "name": "JELLYFIN_CONFIG_DIR",
+      "key": "JELLYFIN_CONFIG_DIR",
+      "value": "/config/config",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/config/config"
+    },
+    {
+      "name": "JELLYFIN_LOG_DIR",
+      "key": "JELLYFIN_LOG_DIR",
+      "value": "/config/log",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/config/log"
+    },
+    {
+      "name": "JELLYFIN_WEB_DIR",
+      "key": "JELLYFIN_WEB_DIR",
+      "value": "/jellyfin/jellyfin-web",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/jellyfin/jellyfin-web"
+    },
+    {
+      "name": "JELLYFIN_FFMPEG",
+      "key": "JELLYFIN_FFMPEG",
+      "value": "/usr/lib/jellyfin-ffmpeg/ffmpeg",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/usr/lib/jellyfin-ffmpeg/ffmpeg"
+    },
+    {
+      "name": "MALLOC_TRIM_THRESHOLD_",
+      "key": "MALLOC_TRIM_THRESHOLD_",
+      "value": "131072",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "131072"
+    },
+    {
+      "name": "NVIDIA_VISIBLE_DEVICES",
+      "key": "NVIDIA_VISIBLE_DEVICES",
+      "value": "all",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "all"
+    },
+    {
+      "name": "NVIDIA_DRIVER_CAPABILITIES",
+      "key": "NVIDIA_DRIVER_CAPABILITIES",
+      "value": "compute,video,utility",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "compute,video,utility"
+    },
+    {
+      "name": "LD_PRELOAD",
+      "key": "LD_PRELOAD",
+      "value": "/usr/lib/jellyfin/libjemalloc.so.2",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/usr/lib/jellyfin/libjemalloc.so.2"
+    }
+  ],
+  "devices": [
+    {
+      "name": "DRI",
+      "host": "/dev/dri",
+      "container": "/dev/dri",
+      "description": ""
+    }
+  ],
+  "labels": []
+}

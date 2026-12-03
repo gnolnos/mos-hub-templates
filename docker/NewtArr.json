@@ -1,0 +1,55 @@
+{
+  "name": "Newtarr",
+  "repo": "tobin2010/newtarr:latest",
+  "registry": "https://hub.docker.com/r/tobin2010/newtarr",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:9705]",
+  "icon": null,
+  "category": "Media",
+  "project": null,
+  "support": null,
+  "readme_url": null,
+  "description": "NewtArr - Leaf-based *arr alternative for all content.",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/NewtArr",
+      "container": "/config",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 9705/tcp",
+      "host": "9705",
+      "container": "9705",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "PYTHONPATH",
+      "key": "PYTHONPATH",
+      "value": "/app",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/app"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}
