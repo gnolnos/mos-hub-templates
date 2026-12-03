@@ -58,3 +58,20 @@ README.md
 ## License
 
 [MIT](LICENSE). Each template deploys the MIT-licensed project it references.
+
+
+## Stacks (compose) — từ ChuTuoc
+
+Các stack chuyển từ unRAID ChuTuoc sang MOS, **appdata giữ nguyên `/mnt/appdata/appdata/<tên>`** để khớp dữ liệu cũ khi deploy lại:
+
+| Stack | Dịch vụ | WebUI |
+|---|---|---|
+| `compose/arr-suite/` | Radarr, Sonarr, Lidarr, Prowlarr, Bazarr, Whisparr + Cleanuparr, NewtArr, Prismarr, Recommendarr, Trawl, MediaMedic, Lingarr, Seerr | `:7878` (Radarr) |
+| `compose/auth-stack/` | LLDAP, Authelia, Authelia Admin Control Panel | `:9091` (Authelia) |
+| `compose/voice-stack/` | Piper TTS + Wyoming Vietnamese ASR + openWakeWord + 2 FastAPI REST sidecar | `:8090/docs` |
+| `compose/music-stack/` | Music Assistant + Bgutil (yt-dlp POT provider) | `:8095` |
+| `compose/firecrawl-stack/` | firecrawl Postgres + Redis + RabbitMQ + Playwright | `:15672` |
+
+> **Seerr** trong arr-suite nối **2 networks**: `arr-net` (nói chuyện radarr/sonarr) và `media` (network **external** chung Jellyfin). Tạo `media` một lần trên MOS (bridge) rồi attach Jellyfin vào.
+> **Sidecar** (fastapi-vietnamese-asr, piper-fastapi-wrapper) dùng `network_mode: container:` để gắn vòng đời với app mẹ — mẹ tắt là wrapper tắt.
+> Jellyfin là template riêng `docker/Jellyfin.json`, mount `/mnt/user/Migration_Zone/media`, join network `media` khi cần cho Seerr.

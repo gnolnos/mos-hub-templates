@@ -1,0 +1,47 @@
+{
+  "name": "Openwakeword",
+  "repo": "rhasspy/wyoming-openwakeword:latest",
+  "registry": "https://hub.docker.com/r/rhasspy/wyoming-openwakeword",
+  "network": "bridge",
+  "custom_ip": "192.168.100.114",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:10400]",
+  "icon": null,
+  "category": "AI",
+  "project": null,
+  "support": null,
+  "readme_url": null,
+  "description": "openWakeWord - local wake-word detection (Wyoming).",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [],
+  "ports": [
+    {
+      "name": "Port 10400/tcp",
+      "host": "10400",
+      "container": "10400",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TCP_PORT_10400",
+      "key": "TCP_PORT_10400",
+      "value": "10400",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "10400"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

@@ -1,0 +1,299 @@
+{
+  "name": "Honcho Aio",
+  "repo": "dub19/honcho-aio:latest",
+  "registry": "https://hub.docker.com/r/dub19/honcho-aio",
+  "network": "bridge",
+  "custom_ip": "172.17.0.5",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8000]",
+  "icon": null,
+  "category": "AI",
+  "project": "https://github.com/plastic-lab/honcho",
+  "support": "https://github.com/plastic-lab/honcho/issues",
+  "readme_url": "https://github.com/plastic-lab/honcho#readme",
+  "description": "honcho-aio - memory/agent backend (all-in-one image).",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Data Postgres",
+      "host": "/mnt/appdata/appdata/honcho-aio/postgres",
+      "container": "/data/postgres",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Data Redis",
+      "host": "/mnt/appdata/appdata/honcho-aio/redis",
+      "container": "/data/redis",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Var Lib Honcho",
+      "host": "/mnt/appdata/appdata/honcho-aio/honcho",
+      "container": "/var/lib/honcho",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8000/tcp",
+      "host": "8000",
+      "container": "8000",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "DERIVER_WORKERS",
+      "key": "DERIVER_WORKERS",
+      "value": "4",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "4"
+    },
+    {
+      "name": "NAMESPACE",
+      "key": "NAMESPACE",
+      "value": "default",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "default"
+    },
+    {
+      "name": "LOCAL_BASE_URL",
+      "key": "LOCAL_BASE_URL",
+      "value": "http://10.15.9.2:11434/v1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "http://10.15.9.2:11434/v1"
+    },
+    {
+      "name": "LLM_OPENAI_API_KEY",
+      "key": "LLM_OPENAI_API_KEY",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "LLM_GEMINI_API_KEY",
+      "key": "LLM_GEMINI_API_KEY",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "AUTH_USE_AUTH",
+      "key": "AUTH_USE_AUTH",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "AUTH_JWT_SECRET",
+      "key": "AUTH_JWT_SECRET",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "TELEMETRY_ENABLED",
+      "key": "TELEMETRY_ENABLED",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "LLM_LOG_LEVEL",
+      "key": "LLM_LOG_LEVEL",
+      "value": "WARNING",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "WARNING"
+    },
+    {
+      "name": "POSTGRES_USER",
+      "key": "POSTGRES_USER",
+      "value": "postgres",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "postgres"
+    },
+    {
+      "name": "POSTGRES_DB",
+      "key": "POSTGRES_DB",
+      "value": "honcho",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "honcho"
+    },
+    {
+      "name": "CHAT_MODEL",
+      "key": "CHAT_MODEL",
+      "value": "openai/gpt-5.4-mini",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "openai/gpt-5.4-mini"
+    },
+    {
+      "name": "METRICS_ENABLED",
+      "key": "METRICS_ENABLED",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "POSTGRES_PASSWORD",
+      "key": "POSTGRES_PASSWORD",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "EMBEDDING_VECTOR_DIMENSIONS",
+      "key": "EMBEDDING_VECTOR_DIMENSIONS",
+      "value": "768",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "768"
+    },
+    {
+      "name": "LLM_ANTHROPIC_API_KEY",
+      "key": "LLM_ANTHROPIC_API_KEY",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "LOCAL_API_KEY",
+      "key": "LOCAL_API_KEY",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "SENTRY_ENABLED",
+      "key": "SENTRY_ENABLED",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "SENTRY_DSN",
+      "key": "SENTRY_DSN",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "WEBHOOK_SECRET",
+      "key": "WEBHOOK_SECRET",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "EMBEDDING_MODEL",
+      "key": "EMBEDDING_MODEL",
+      "value": "local/embeddinggemma",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "local/embeddinggemma"
+    },
+    {
+      "name": "OLLAMA_API_KEY",
+      "key": "OLLAMA_API_KEY",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "HONCHO_HOME",
+      "key": "HONCHO_HOME",
+      "value": "/var/lib/honcho",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/var/lib/honcho"
+    },
+    {
+      "name": "UV_PYTHON_INSTALL_DIR",
+      "key": "UV_PYTHON_INSTALL_DIR",
+      "value": "/opt/uv/python",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/opt/uv/python"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

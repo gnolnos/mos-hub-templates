@@ -1,0 +1,47 @@
+# =====================================================================
+# FIRECRAWL-STACK - firecrawl dependencies (postgres/redis/rabbitmq/playwright)
+#   Firecrawl web-scraping backend helpers. The main firecrawl app itself
+#   is not in this stack - add it on top when ready.
+# =====================================================================
+networks:
+  firecrawl-net:
+    driver: bridge
+
+services:
+  firecrawl-postgres:
+    image: ghcr.io/firecrawl/nuq-postgres:latest
+    container_name: firecrawl-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=changeme
+      - POSTGRES_DB=postgres
+    volumes:
+      - /mnt/appdata/appdata/firecrawl/postgres:/var/lib/postgresql/data
+    networks: [firecrawl-net]
+
+  firecrawl-redis:
+    image: redis:alpine
+    container_name: firecrawl-redis
+    restart: unless-stopped
+    command: redis-server
+    volumes:
+      - /mnt/appdata/appdata/firecrawl/redis:/data
+    networks: [firecrawl-net]
+
+  firecrawl-rabbitmq:
+    image: rabbitmq:management
+    container_name: firecrawl-rabbitmq
+    restart: unless-stopped
+    ports:
+      - "15672:15672"
+    networks: [firecrawl-net]
+
+  firecrawl-playwright:
+    image: ghcr.io/firecrawl/playwright-service:latest
+    container_name: firecrawl-playwright
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+      - CI=true
+    networks: [firecrawl-net]

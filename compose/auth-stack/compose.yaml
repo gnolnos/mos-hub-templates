@@ -1,0 +1,64 @@
+# =====================================================================
+# AUTH-STACK - LLDAP + Authelia + Authelia Admin Control Panel
+#   internal bridge "auth-net"; each service optionally on a DMZ/macvlan
+#   for the LAN. Appdata at /mnt/appdata/appdata/<name>.
+# =====================================================================
+networks:
+  auth-net:
+    driver: bridge
+
+services:
+  lldap:
+    image: nitnelave/lldap:latest
+    container_name: lldap
+    restart: unless-stopped
+    command: run --config-file /data/lldap_config.toml
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - LLDAP_LDAP_BASE_DN=dc=sonlong,dc=name,dc=vn
+      - LLDAP_LDAP_USER_PASS=changeme
+      - LLDAP_LDAPS_OPTIONS__ENABLED=true
+      - LLDAP_DATABASE_URL=mysql://lldap_user:changeme@192.168.100.40:3306/lldap
+    volumes:
+      - /mnt/appdata/appdata/lldap/config:/data
+      - /mnt/appdata/appdata/lldap/ssl:/etc/ssl
+      - /mnt/appdata/appdata/lldap/data:/var/lib/lldap
+    ports:
+      - "3890:3890"
+      - "17170:17170"
+      - "6360:6360"
+    networks: [auth-net]
+
+  authelia:
+    image: authelia/authelia:4.39.20
+    container_name: authelia
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - X_AUTHELIA_CONFIG=/config/configuration.yml
+    volumes:
+      - /mnt/appdata/appdata/authelia:/config
+      - /mnt/appdata/appdata/authelia-data:/etc/authelia
+    ports:
+      - "9091:9091"
+    networks: [auth-net]
+
+  authelia-admin:
+    image: ghcr.io/asalimonov/authelia-admin:latest
+    container_name: authelia-admin
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - AAD_AUTHELIA_DOMAIN=auth.sonlong.name.vn
+      - AAD_DIRECTORY_TYPE=lldap-graphql
+      - AAD_DIRECTORY_LLDAP_GRAPHQL_ENDPOINT=http://lldap:17170/api/graphql
+      - AAD_DIRECTORY_LLDAP_GRAPHQL_LDAP_BASE_DN=dc=sonlong,dc=name,dc=vn
+      - PORT=9093
+      - HOST=0.0.0.0
+    volumes:
+      - /mnt/appdata/appdata/authelia:/config
+      - /mnt/appdata/appdata/authelia-data:/data
+      - /mnt/appdata/appdata/authelia_admin/config/config.yaml:/opt/authelia-admin/config.yml
+    ports:
+      - "9093:9093"
+    networks: [auth-net]

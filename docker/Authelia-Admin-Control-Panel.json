@@ -1,0 +1,229 @@
+{
+  "name": "Authelia Admin Control Panel",
+  "repo": "ghcr.io/asalimonov/authelia-admin:latest",
+  "registry": "https://ghcr.io/asalimonov",
+  "network": "bridge",
+  "custom_ip": "192.168.100.213",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:9093]",
+  "icon": null,
+  "category": "Hosting",
+  "project": "https://github.com/asalimonov/authelia-backend",
+  "support": "https://github.com/asalimonov/authelia-backend/issues",
+  "readme_url": "https://github.com/asalimonov/authelia-backend#readme",
+  "description": "Authelia Admin Control Panel - manage LLDAP users via GraphQL.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/authelia",
+      "container": "/config",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Data",
+      "host": "/mnt/appdata/appdata/authelia-data",
+      "container": "/data",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Opt Authelia-Admin Config.Yml",
+      "host": "/mnt/appdata/appdata/authelia_admin/config/config.yaml",
+      "container": "/opt/authelia-admin/config.yml",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 9093/tcp",
+      "host": "9093",
+      "container": "9093",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TCP_PORT_9093",
+      "key": "TCP_PORT_9093",
+      "value": "9093",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "9093"
+    },
+    {
+      "name": "AAD_AUTHELIA_COOKIE_NAME",
+      "key": "AAD_AUTHELIA_COOKIE_NAME",
+      "value": "authelia_session",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "authelia_session"
+    },
+    {
+      "name": "AAD_LOGLEVEL",
+      "key": "AAD_LOGLEVEL",
+      "value": "DEBUG",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "DEBUG"
+    },
+    {
+      "name": "AAD_DB_TYPE",
+      "key": "AAD_DB_TYPE",
+      "value": "SQLITE",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "SQLITE"
+    },
+    {
+      "name": "AAD_DB_SQLITE_PATH",
+      "key": "AAD_DB_SQLITE_PATH",
+      "value": "/data/db.sqlite",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/data/db.sqlite"
+    },
+    {
+      "name": "AAD_AUTHELIA_DOMAIN",
+      "key": "AAD_AUTHELIA_DOMAIN",
+      "value": "auth.sonlong.name.vn",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "auth.sonlong.name.vn"
+    },
+    {
+      "name": "AAD_DIRECTORY_LLDAP_GRAPHQL_USER",
+      "key": "AAD_DIRECTORY_LLDAP_GRAPHQL_USER",
+      "value": "admin",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "admin"
+    },
+    {
+      "name": "AAD_DIRECTORY_LLDAP_GRAPHQL_PASSWORD",
+      "key": "AAD_DIRECTORY_LLDAP_GRAPHQL_PASSWORD",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "AAD_DIRECTORY_LLDAP_GRAPHQL_LDAP_BASE_DN",
+      "key": "AAD_DIRECTORY_LLDAP_GRAPHQL_LDAP_BASE_DN",
+      "value": "dc=sonlong,dc=name,dc=vn",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "dc=sonlong,dc=name,dc=vn"
+    },
+    {
+      "name": "AAD_DIRECTORY_TYPE",
+      "key": "AAD_DIRECTORY_TYPE",
+      "value": "lldap-graphql",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "lldap-graphql"
+    },
+    {
+      "name": "AAD_AUTHELIA_CONFIG_PATH",
+      "key": "AAD_AUTHELIA_CONFIG_PATH",
+      "value": "/config/configuration.yml",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/config/configuration.yml"
+    },
+    {
+      "name": "AAD_DIRECTORY_LLDAP_GRAPHQL_ENDPOINT",
+      "key": "AAD_DIRECTORY_LLDAP_GRAPHQL_ENDPOINT",
+      "value": "http://lldap:17170/api/graphql",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "http://lldap:17170/api/graphql"
+    },
+    {
+      "name": "NODE_TLS_REJECT_UNAUTHORIZED",
+      "key": "NODE_TLS_REJECT_UNAUTHORIZED",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "TRUSTED_ORIGINS",
+      "key": "TRUSTED_ORIGINS",
+      "value": "https://auth.sonlong.name.vn",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "https://auth.sonlong.name.vn"
+    },
+    {
+      "name": "NODE_ENV",
+      "key": "NODE_ENV",
+      "value": "production",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "production"
+    },
+    {
+      "name": "HOST",
+      "key": "HOST",
+      "value": "0.0.0.0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0.0.0.0"
+    },
+    {
+      "name": "PORT",
+      "key": "PORT",
+      "value": "9093",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "9093"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

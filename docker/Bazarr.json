@@ -1,0 +1,58 @@
+{
+  "name": "Bazarr",
+  "repo": "lscr.io/linuxserver/bazarr:latest",
+  "registry": "https://lscr.io/linuxserver",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:6767]",
+  "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/lsio/icons/bazarr-icon.png",
+  "category": "Media",
+  "project": null,
+  "support": null,
+  "readme_url": null,
+  "description": "Bazarr - Subtitle management for Sonarr/Radarr.",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/bazarr",
+      "container": "/config",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Media Movies",
+      "host": "/mnt/remotes/videos/Movies",
+      "container": "/media/Movies",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Media Tvshows",
+      "host": "/mnt/remotes/videos/TVShows",
+      "container": "/media/TVShows",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 6767/tcp",
+      "host": "6767",
+      "container": "6767",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [],
+  "devices": [],
+  "labels": []
+}

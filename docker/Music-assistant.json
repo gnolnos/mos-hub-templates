@@ -1,0 +1,51 @@
+{
+  "name": "Music Assistant",
+  "repo": "ghcr.io/music-assistant/server:latest",
+  "registry": "https://ghcr.io/music-assistant",
+  "network": "bridge",
+  "custom_ip": "192.168.100.222",
+  "default_shell": "bash",
+  "privileged": true,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8095]",
+  "icon": null,
+  "category": "Media",
+  "project": "https://github.com/music-assistant/server",
+  "support": "https://github.com/music-assistant/server/issues",
+  "readme_url": "https://github.com/music-assistant/server#readme",
+  "description": "Music Assistant - music library manager with Home Assistant integration.",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/appdata/appdata/musicassistant/config",
+      "container": "/data",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Media",
+      "host": "/mnt/remotes/musics",
+      "container": "/media",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8095/tcp",
+      "host": "8095",
+      "container": "8095",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [],
+  "devices": [],
+  "labels": []
+}

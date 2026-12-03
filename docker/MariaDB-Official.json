@@ -1,0 +1,102 @@
+{
+  "name": "Mariadb Official",
+  "repo": "mariadb:12.0.2",
+  "registry": "https://hub.docker.com/r/mariadb",
+  "network": "bridge",
+  "custom_ip": "192.168.100.40",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:3306]",
+  "icon": null,
+  "category": "Database",
+  "project": "https://github.com/MariaDB/server",
+  "support": "https://github.com/MariaDB/server/issues",
+  "readme_url": "https://github.com/MariaDB/server#readme",
+  "description": "MariaDB - relational database server (official).",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Etc Mysql Conf.D",
+      "host": "/mnt/appdata/appdata/mariadb-config",
+      "container": "/etc/mysql/conf.d",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Var Lib Mysql",
+      "host": "/mnt/appdata/appdata/mariadb",
+      "container": "/var/lib/mysql",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 3306/tcp",
+      "host": "3306",
+      "container": "3306",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TCP_PORT_3306",
+      "key": "TCP_PORT_3306",
+      "value": "3306",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "3306"
+    },
+    {
+      "name": "MARIADB_RANDOM_ROOT_PASSWORD",
+      "key": "MARIADB_RANDOM_ROOT_PASSWORD",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "MARIADB_ROOT_PASSWORD",
+      "key": "MARIADB_ROOT_PASSWORD",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "GOSU_VERSION",
+      "key": "GOSU_VERSION",
+      "value": "1.19",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1.19"
+    },
+    {
+      "name": "MARIADB_VERSION",
+      "key": "MARIADB_VERSION",
+      "value": "1:12.0.2+maria~ubu2404",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1:12.0.2+maria~ubu2404"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

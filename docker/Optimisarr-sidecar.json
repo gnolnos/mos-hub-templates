@@ -1,0 +1,222 @@
+{
+  "name": "Optimisarr Sidecar",
+  "repo": "ghcr.io/gnolnos/optimisarr-sidecar:dev",
+  "registry": "https://ghcr.io/gnolnos",
+  "network": "bridge",
+  "custom_ip": "172.17.0.6",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8788]",
+  "icon": null,
+  "category": "Media",
+  "project": "https://github.com/gnolnos/optimisarr",
+  "support": "https://github.com/gnolnos/optimisarr/issues",
+  "readme_url": "https://github.com/gnolnos/optimisarr#readme",
+  "description": "Optimisarr Sidecar - remote encoding worker.",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/Optimisarr-sidecar",
+      "container": "/config",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Work",
+      "host": "/mnt/appdata/appdata/Optimisarr-sidecar-work",
+      "container": "/work",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8788/tcp",
+      "host": "8788",
+      "container": "8788",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "OPTIMISARR_CONCURRENCY",
+      "key": "OPTIMISARR_CONCURRENCY",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "OPTIMISARR_SERVER",
+      "key": "OPTIMISARR_SERVER",
+      "value": "http://192.168.100.199:8787",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "http://192.168.100.199:8787"
+    },
+    {
+      "name": "OPTIMISARR_PAIRING_CODE",
+      "key": "OPTIMISARR_PAIRING_CODE",
+      "value": "51320105",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "51320105"
+    },
+    {
+      "name": "OPTIMISARR_WORKER_NAME",
+      "key": "OPTIMISARR_WORKER_NAME",
+      "value": "ChuTuoc worker",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "ChuTuoc worker"
+    },
+    {
+      "name": "APP_UID",
+      "key": "APP_UID",
+      "value": "1654",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1654"
+    },
+    {
+      "name": "ASPNETCORE_HTTP_PORTS",
+      "key": "ASPNETCORE_HTTP_PORTS",
+      "value": "8080",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8080"
+    },
+    {
+      "name": "DOTNET_RUNNING_IN_CONTAINER",
+      "key": "DOTNET_RUNNING_IN_CONTAINER",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "DOTNET_VERSION",
+      "key": "DOTNET_VERSION",
+      "value": "10.0.15",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "10.0.15"
+    },
+    {
+      "name": "ASPNET_VERSION",
+      "key": "ASPNET_VERSION",
+      "value": "10.0.15",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "10.0.15"
+    },
+    {
+      "name": "OPTIMISARR_CONFIG_DIR",
+      "key": "OPTIMISARR_CONFIG_DIR",
+      "value": "/config",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/config"
+    },
+    {
+      "name": "OPTIMISARR_SIDECAR_WORK",
+      "key": "OPTIMISARR_SIDECAR_WORK",
+      "value": "/work",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/work"
+    },
+    {
+      "name": "OPTIMISARR_FFMPEG",
+      "key": "OPTIMISARR_FFMPEG",
+      "value": "/usr/lib/jellyfin-ffmpeg/ffmpeg",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/usr/lib/jellyfin-ffmpeg/ffmpeg"
+    },
+    {
+      "name": "OPTIMISARR_AUDIO_QUALITY",
+      "key": "OPTIMISARR_AUDIO_QUALITY",
+      "value": "/app/optimisarr-audio-quality",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/app/optimisarr-audio-quality"
+    },
+    {
+      "name": "OPTIMISARR_IMAGE_QUALITY",
+      "key": "OPTIMISARR_IMAGE_QUALITY",
+      "value": "/app/optimisarr-image-quality",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/app/optimisarr-image-quality"
+    },
+    {
+      "name": "OPTIMISARR_FFMPEG_VMAF",
+      "key": "OPTIMISARR_FFMPEG_VMAF",
+      "value": "/usr/local/lib/optimisarr/ffmpeg-vmaf",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/usr/local/lib/optimisarr/ffmpeg-vmaf"
+    },
+    {
+      "name": "OPTIMISARR_WEB_ENABLED",
+      "key": "OPTIMISARR_WEB_ENABLED",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "ASPNETCORE_URLS",
+      "key": "ASPNETCORE_URLS",
+      "value": "http://0.0.0.0:8788",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "http://0.0.0.0:8788"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

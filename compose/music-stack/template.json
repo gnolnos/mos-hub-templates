@@ -1,0 +1,8 @@
+{
+  "name": "Music Stack",
+  "description": "Music Assistant (qu\u1ea3n l\u00fd nh\u1ea1c + t\u00edch h\u1ee3p Home Assistant) + Bgutil yt-dlp POT provider (transcription YouTube).",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/music-stack.png",
+  "webui": "http://{IP}:8095/",
+  "category": "[\"Media\"]",
+  "readme_url": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/../README.md"
+}

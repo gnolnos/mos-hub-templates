@@ -1,0 +1,132 @@
+{
+  "name": "Influxdb",
+  "repo": "influxdb:latest",
+  "registry": "https://hub.docker.com/r/influxdb",
+  "network": "bridge",
+  "custom_ip": "192.168.100.88",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8086]",
+  "icon": null,
+  "category": "Database",
+  "project": "https://github.com/influxdata/influxdb",
+  "support": "https://github.com/influxdata/influxdb/issues",
+  "readme_url": "https://github.com/influxdata/influxdb#readme",
+  "description": "InfluxDB - time-series database for metrics.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Var Lib Influxdb",
+      "host": "/mnt/appdata/appdata/influxdb",
+      "container": "/var/lib/influxdb",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Var Lib Influxdb2",
+      "host": "/mnt/appdata/appdata/influxdb/db2",
+      "container": "/var/lib/influxdb2",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8086/tcp",
+      "host": "8086",
+      "container": "8086",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TCP_PORT_8083",
+      "key": "TCP_PORT_8083",
+      "value": "8083",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8083"
+    },
+    {
+      "name": "TCP_PORT_8086",
+      "key": "TCP_PORT_8086",
+      "value": "8086",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8086"
+    },
+    {
+      "name": "INFLUXDB_VERSION",
+      "key": "INFLUXDB_VERSION",
+      "value": "2.9.1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "2.9.1"
+    },
+    {
+      "name": "INFLUX_CLI_VERSION",
+      "key": "INFLUX_CLI_VERSION",
+      "value": "2.8.0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "2.8.0"
+    },
+    {
+      "name": "INFLUX_CONFIGS_PATH",
+      "key": "INFLUX_CONFIGS_PATH",
+      "value": "/etc/influxdb2/influx-configs",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/etc/influxdb2/influx-configs"
+    },
+    {
+      "name": "INFLUXD_INIT_PORT",
+      "key": "INFLUXD_INIT_PORT",
+      "value": "9999",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "9999"
+    },
+    {
+      "name": "INFLUXD_INIT_PING_ATTEMPTS",
+      "key": "INFLUXD_INIT_PING_ATTEMPTS",
+      "value": "600",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "600"
+    },
+    {
+      "name": "DOCKER_INFLUXDB_INIT_CLI_CONFIG_NAME",
+      "key": "DOCKER_INFLUXDB_INIT_CLI_CONFIG_NAME",
+      "value": "default",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "default"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

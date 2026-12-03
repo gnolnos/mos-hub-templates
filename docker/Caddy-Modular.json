@@ -1,0 +1,252 @@
+{
+  "name": "Caddy Modular",
+  "repo": "ghcr.io/snellejelle99/caddy-modular:latest",
+  "registry": "https://ghcr.io/snellejelle99",
+  "network": "bridge",
+  "custom_ip": "192.168.100.210",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:443]",
+  "icon": null,
+  "category": "Network",
+  "project": null,
+  "support": null,
+  "readme_url": null,
+  "description": "Caddy-Modular - Caddy web server with Cloudflare DNS module.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Etc Caddy",
+      "host": "/mnt/appdata/appdata/caddy-modular",
+      "container": "/etc/caddy",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 2019/tcp",
+      "host": "2019",
+      "container": "2019",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 443/tcp",
+      "host": "443",
+      "container": "443",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 443/udp",
+      "host": "443",
+      "container": "443",
+      "protocol": "udp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 80/tcp",
+      "host": "80",
+      "container": "80",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TCP_PORT_443",
+      "key": "TCP_PORT_443",
+      "value": "443",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "443"
+    },
+    {
+      "name": "UDP_PORT_443",
+      "key": "UDP_PORT_443",
+      "value": "443",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "443"
+    },
+    {
+      "name": "CLOUDFLARE_API_TOKEN",
+      "key": "CLOUDFLARE_API_TOKEN",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "TCP_PORT_80",
+      "key": "TCP_PORT_80",
+      "value": "80",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "80"
+    },
+    {
+      "name": "TCP_PORT_2019",
+      "key": "TCP_PORT_2019",
+      "value": "2019",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "2019"
+    },
+    {
+      "name": "CADDY_MODULES",
+      "key": "CADDY_MODULES",
+      "value": " --with github.com/caddy-dns/cloudflare",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": " --with github.com/caddy-dns/cloudflare"
+    },
+    {
+      "name": "GOLANG_VERSION",
+      "key": "GOLANG_VERSION",
+      "value": "1.27.3",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1.27.3"
+    },
+    {
+      "name": "GOTOOLCHAIN",
+      "key": "GOTOOLCHAIN",
+      "value": "local",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "local"
+    },
+    {
+      "name": "GOPATH",
+      "key": "GOPATH",
+      "value": "/go",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/go"
+    },
+    {
+      "name": "XCADDY_VERSION",
+      "key": "XCADDY_VERSION",
+      "value": "v0.4.7",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "v0.4.7"
+    },
+    {
+      "name": "CADDY_VERSION",
+      "key": "CADDY_VERSION",
+      "value": "v2.11.9",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "v2.11.9"
+    },
+    {
+      "name": "XCADDY_SKIP_CLEANUP",
+      "key": "XCADDY_SKIP_CLEANUP",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "XCADDY_SETCAP",
+      "key": "XCADDY_SETCAP",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "XDG_DATA_HOME",
+      "key": "XDG_DATA_HOME",
+      "value": "/etc/caddy/data",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/etc/caddy/data"
+    },
+    {
+      "name": "XDG_CONFIG_HOME",
+      "key": "XDG_CONFIG_HOME",
+      "value": "/etc/caddy/config",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/etc/caddy/config"
+    },
+    {
+      "name": "GOCACHE",
+      "key": "GOCACHE",
+      "value": "/etc/caddy/build-cache/gocache",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/etc/caddy/build-cache/gocache"
+    },
+    {
+      "name": "GOMODCACHE",
+      "key": "GOMODCACHE",
+      "value": "/etc/caddy/build-cache/gomodcache",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/etc/caddy/build-cache/gomodcache"
+    },
+    {
+      "name": "CADDY_KEEP_BUILD_CACHE",
+      "key": "CADDY_KEEP_BUILD_CACHE",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

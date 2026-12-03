@@ -1,0 +1,254 @@
+{
+  "name": "Trawl",
+  "repo": "ghcr.io/germondai/trawl:latest",
+  "registry": "https://ghcr.io/germondai",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8191]",
+  "icon": null,
+  "category": "Media",
+  "project": null,
+  "support": null,
+  "readme_url": null,
+  "description": "Trawl - Data crawler for indexers (edge-case searching).",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/appdata/appdata/trawl",
+      "container": "/data",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8191/tcp",
+      "host": "8191",
+      "container": "8191",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 8192/tcp",
+      "host": "8192",
+      "container": "8192",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "PROXY_URL",
+      "key": "PROXY_URL",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "MITM_PROXY_HOST",
+      "key": "MITM_PROXY_HOST",
+      "value": "0.0.0.0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0.0.0.0"
+    },
+    {
+      "name": "MITM_PROXY_DEBUG",
+      "key": "MITM_PROXY_DEBUG",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "REDIS_URL",
+      "key": "REDIS_URL",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "RESIDENTIAL_PROXY_URL",
+      "key": "RESIDENTIAL_PROXY_URL",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "STT_URL",
+      "key": "STT_URL",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "STT_API_KEY",
+      "key": "STT_API_KEY",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "BROWSER_POOL_SIZE",
+      "key": "BROWSER_POOL_SIZE",
+      "value": "3",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "3"
+    },
+    {
+      "name": "MITM_PROXY_ENABLED",
+      "key": "MITM_PROXY_ENABLED",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "MITM_PROXY_MAX_TIER",
+      "key": "MITM_PROXY_MAX_TIER",
+      "value": "",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": ""
+    },
+    {
+      "name": "CAMOUFOX_INSTALL_DIR",
+      "key": "CAMOUFOX_INSTALL_DIR",
+      "value": "/opt/camoufox",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/opt/camoufox"
+    },
+    {
+      "name": "BUN_DISABLE_CJS",
+      "key": "BUN_DISABLE_CJS",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "BUN_DEBUG",
+      "key": "BUN_DEBUG",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "BUN_DISABLE_SOURCEMAPS",
+      "key": "BUN_DISABLE_SOURCEMAPS",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "BUN_HTTP_KEEPALIVE",
+      "key": "BUN_HTTP_KEEPALIVE",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "BUN_AGENT_DISABLE",
+      "key": "BUN_AGENT_DISABLE",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    },
+    {
+      "name": "BUN_INSPECT",
+      "key": "BUN_INSPECT",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "BUN_LOCKFILE_MIGRATION",
+      "key": "BUN_LOCKFILE_MIGRATION",
+      "value": "false",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "MIMALLOC_PURGE_DELAY",
+      "key": "MIMALLOC_PURGE_DELAY",
+      "value": "0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
+    },
+    {
+      "name": "NODE_NO_WARNINGS",
+      "key": "NODE_NO_WARNINGS",
+      "value": "1",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "1"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}
