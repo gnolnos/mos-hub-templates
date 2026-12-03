@@ -198,7 +198,7 @@ services:
       - TZ=Asia/Ho_Chi_Minh
       - PHP_MEMORY_LIMIT=1024M
       - PHP_MAX_EXECUTION_TIME=120
-      - PHPIZE_DEPS=autoconf 		dpkg-dev dpkg 		file 		g++ 		gcc 		libc-dev 		make 		pkgconf 		re2c
+      - PHPIZE_DEPS=autoconf dpkg-dev dpkg file g++ gcc libc-dev make pkgconf re2c
       - PHP_INI_DIR=/usr/local/etc/php
       - PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
       - PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
