@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:8191]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/kronflux/trawl-unraid/main/icon.png",
   "category": "Media",
   "project": null,
   "support": null,

@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:11011]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/Cleanuparr/Cleanuparr/main/Logo/256.png",
   "category": "Media",
   "project": null,
   "support": null,

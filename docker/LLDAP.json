@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:17170]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/lldap.png",
   "category": "Hosting",
   "project": "https://github.com/nitnelave/lldap",
   "support": "https://github.com/nitnelave/lldap/issues",

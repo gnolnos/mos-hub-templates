@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": null,
-  "icon": null,
+  "icon": "https://ca.unraid.net/cdn/_21fVQ5X7vPfCn4gJtp4bWjju0zrv5YvbN6pltBOPo8WURNKn9yWEBhS1RbkfmIrLVUtgjpa0IFhMSRdWDUFUHlmKH0FD5P7Y26MuT8PdqLulCpDfyBpKZzsQRcRwE7gHsC_ZBvc53d0XJGvgWWEug",
   "category": "Network",
   "project": "https://github.com/cloudflare/cloudflared",
   "support": "https://github.com/cloudflare/cloudflared/issues",

@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:8000]",
-  "icon": null,
+  "icon": "https://ca.unraid.net/cdn/hgTLAHyrp64E43pd9an0pFnkjRzkP1xky7BtrfSIRMajxda8_DFk8ou2VzVnZRp6scVagl-QuExZwNU4uYW8wpPWss4z_c9zBaPRuiRaMXMMeDPkXcL4WZXAhhL5uIt2iWATM_C71ab3kLCnhQ",
   "category": "AI",
   "project": "https://github.com/plastic-lab/honcho",
   "support": "https://github.com/plastic-lab/honcho/issues",

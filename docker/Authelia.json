@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:9091]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/ibracorp/app-logos/main/authelia/authelia.png",
   "category": "Hosting",
   "project": "https://github.com/authelia/authelia",
   "support": "https://github.com/authelia/authelia/issues",

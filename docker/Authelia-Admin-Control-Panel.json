@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:9093]",
-  "icon": null,
+  "icon": "https://ca.unraid.net/cdn/00BUaQikl6h8UXAj6TR2mJevEvGWmss-wsvKd9_UIOjJx4M6h_-UekOhdgU4EXZGenBpcNE2zM-jrA6NeEBMjB2kMAirpTR0cJuPVOax5U5jT-t8AYRaMA7RN_hJwHuDSfwIbdkeuDvv9sO1okHzrW-26IQdolLnBj9b_bQXDw",
   "category": "Hosting",
   "project": "https://github.com/asalimonov/authelia-backend",
   "support": "https://github.com/asalimonov/authelia-backend/issues",

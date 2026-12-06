@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:8086]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/pootzko/InfluxData.Net/master/nuget-icon.png",
   "category": "Database",
   "project": "https://github.com/influxdata/influxdb",
   "support": "https://github.com/influxdata/influxdb/issues",

@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:3306]",
-  "icon": null,
+  "icon": "https://ca.unraid.net/cdn/aCm1G3H7jo2Ph3Wzt7HS31M7Tb41sjz3KppiKjJihwmpxzcmFZclDzlZ8l8-kqb5bPlunklko91tGHhrvOFue636_APx6YW76wKJGobyflTs1t9K-hktTtBj4OddBKpWm1KUcmKebJ7LYCysCH5RGQ",
   "category": "Database",
   "project": "https://github.com/MariaDB/server",
   "support": "https://github.com/MariaDB/server/issues",

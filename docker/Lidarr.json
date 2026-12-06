@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:8686]",
-  "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/lsio/icons/lidarr-icon.png",
+  "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/lidarr-logo.png",
   "category": "Media",
   "project": null,
   "support": null,
