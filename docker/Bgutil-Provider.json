@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:4416]",
-  "icon": null,
+  "icon": "https://ca.unraid.net/cdn/DbjpN06AItmOXwOtTuu2ADohm5D2bZGgj2v0SJA2jeEhUteYg7ynEShXwZu2llSGbfXBmg7lNadoyH4_v8so--y_m85WZEK3EaCC5hEUswnFhs09xUwLcAwSYQD_i2SHGZ4fb5IId3iCpCEw9oLGMqhXpiJqyRQNhgux-92QcrYK2_eG_CeXhejo9QQI",
   "category": "AI",
   "project": null,
   "support": null,

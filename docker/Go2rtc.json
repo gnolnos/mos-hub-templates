@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:1984]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/go2rtc.png",
   "category": "Media",
   "project": "https://github.com/AlexxIT/go2rtc",
   "support": "https://github.com/AlexxIT/go2rtc/issues",

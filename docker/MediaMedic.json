@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:8787]",
-  "icon": null,
+  "icon": "https://ca.unraid.net/cdn/XyjU-zQ_4JbOVwxYeLFQ9BOpGvQHPvJXfl6ZKjfHvZPa-FyGuhn48CRgocbY1yJlirBNbTP8y1Mjs2N-muf9eYFWH01CqfbBaltBthZHFOspLJbpgs66nTUPtjWkz1s",
   "category": "Media",
   "project": null,
   "support": null,

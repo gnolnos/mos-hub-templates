@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:2375]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/docker-logo.png",
   "category": "Dev",
   "project": "https://github.com/Tecnativa/docker-socket-proxy",
   "support": "https://github.com/Tecnativa/docker-socket-proxy/issues",

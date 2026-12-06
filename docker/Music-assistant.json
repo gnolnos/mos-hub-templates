@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:8095]",
-  "icon": null,
+  "icon": "https://ca.unraid.net/cdn/KWjcpv2mhb_DXEwiXYHCxZG4DWb3WwQlYo8dP5dihKCcZvTfbKu3vlwr38l0BZfaOzVGSHNDuKSEYMeK3t_MYLyBRfnTy7sGkx9RRhtBWQb60QMWoG9vyc-3BHok8M2ZJ7Xur2MVaLmq4juvifMDHBI3iVaJRlnW-uubCs3UORdr6g",
   "category": "Media",
   "project": "https://github.com/music-assistant/server",
   "support": "https://github.com/music-assistant/server/issues",

@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:3000]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/SiwatINC/unraid-ca-repository/master/icons/adguard.png",
   "category": "Tools",
   "project": "https://github.com/AdguardTeam/AdGuardHome",
   "support": "https://github.com/AdguardTeam/AdGuardHome/issues",

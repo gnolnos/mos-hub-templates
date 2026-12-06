@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": null,
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/Sherr0/unraid-firecrawl/main/icons/firecrawl-postgres.png",
   "category": "AI",
   "project": "https://github.com/firecrawl/firecrawl",
   "support": "https://github.com/firecrawl/firecrawl/issues",

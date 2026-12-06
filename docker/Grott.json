@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": null,
-  "icon": null,
+  "icon": "https://brands.home-assistant.io/grott/logo@2x.png",
   "category": "Tools",
   "project": "https://github.com/johanmeijer/grott",
   "support": "https://github.com/johanmeijer/grott/issues",

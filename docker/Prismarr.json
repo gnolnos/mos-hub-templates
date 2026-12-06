@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:7070]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/Shoshuo/Prismarr/main/symfony/public/img/prismarr/prismarr-icon-512.png",
   "category": "Media",
   "project": null,
   "support": null,

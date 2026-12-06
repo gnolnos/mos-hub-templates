@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:7878]",
-  "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/lsio/icons/radarr-icon.png",
+  "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/radarr-logo.png",
   "category": "Media",
   "project": null,
   "support": null,

@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:7575]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/manuel-rw/unraid-templates/master/templates/homarr/icon.png",
   "category": "Tools",
   "project": "https://github.com/homarr-labs/homarr",
   "support": "https://github.com/homarr-labs/homarr/issues",

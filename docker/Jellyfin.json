@@ -10,7 +10,7 @@
   "post_parameters": null,
   "cpu_set": null,
   "web_ui_url": "http://[IP]:[PORT:8096]",
-  "icon": null,
+  "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/jellyfin-logo.png",
   "category": "Media",
   "project": "https://github.com/jellyfin/jellyfin",
   "support": "https://github.com/jellyfin/jellyfin/issues",
