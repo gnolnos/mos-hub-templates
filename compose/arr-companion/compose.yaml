@@ -1,154 +1,19 @@
 # =====================================================================
-# ARR-SUITE - complete media request/automation stack on MOS
-#   all *arr PVR apps + community helpers on one internal bridge.
-#   Seerr attaches to arr-net AND the shared external "media" network
-#   so it can talk to both the *arr apps and (host) Jellyfin.
+# ARR-COMPANION - optional *arr helper apps on MOS
+#   Cleanuparr, NewtArr, Prismarr, Recommendarr, Trawl, MediaMedic,
+#   Lingarr + Seerr (request manager).
+#   All attach to the shared external "arr-network" (create once on MOS)
+#   and reach core apps by container_name (e.g. http://arr-sonarr:8989).
+#   Seerr also attaches to "media-network" to reach (host) Jellyfin.
 # Appdata kept at /mnt/appdata/appdata/<name> to preserve ChuTuoc data.
 # =====================================================================
 networks:
-  arr-net:            # internal: *arr apps talk to each other
-    driver: bridge
-  media:              # EXTERNAL: shared with Jellyfin (create once on MOS)
+  arr-network:        # EXTERNAL: shared with Arr_Apps (create once on MOS)
+    external: true
+  media-network:      # EXTERNAL: shared with Jellyfin (create once on MOS)
     external: true
 
 services:
-  radarr:
-    image: lscr.io/linuxserver/radarr
-    container_name: arr-radarr
-    restart: unless-stopped
-    environment:
-      - PUID=99
-      - PGID=100
-      - UMASK=022
-      - TZ=Asia/Bangkok
-      - XDG_CONFIG_HOME=/config/xdg
-      - TMPDIR=/run/radarr-temp
-    volumes:
-      - /mnt/appdata/appdata/radarr:/config
-      - /mnt/remotes/torrents:/downloads
-      - /mnt/remotes/videos/Converted:/home
-      - /mnt/remotes/videos:/media
-    ports:
-      - "7878:7878"
-    networks:
-      - arr-net
-  sonarr:
-    image: lscr.io/linuxserver/sonarr
-    container_name: arr-sonarr
-    restart: unless-stopped
-    environment:
-      - UMASK=022
-      - TZ=Asia/Bangkok
-      - PUID=99
-      - PGID=100
-      - XDG_CONFIG_HOME=/config/xdg
-      - SONARR_CHANNEL=v4-stable
-      - SONARR_BRANCH=main
-      - TMPDIR=/run/sonarr-temp
-    volumes:
-      - /mnt/appdata/appdata/sonarr:/config
-      - /mnt/remotes/torrents:/downloads
-      - /mnt/remotes/videos/Converted:/home
-      - /mnt/remotes/videos:/media
-    ports:
-      - "8989:8989"
-    networks:
-      - arr-net
-  lidarr:
-    image: lscr.io/linuxserver/lidarr
-    container_name: arr-lidarr
-    restart: unless-stopped
-    environment:
-      - PUID=99
-      - PGID=100
-      - UMASK=022
-      - TZ=Asia/Bangkok
-      - XDG_CONFIG_HOME=/config/xdg
-      - TMPDIR=/run/lidarr-temp
-    volumes:
-      - /mnt/appdata/appdata/lidarr:/config
-      - /mnt/remotes/torrents:/downloads
-      - /mnt/remotes/musics:/music
-    ports:
-      - "8686:8686"
-    networks:
-      - arr-net
-  prowlarr:
-    image: lscr.io/linuxserver/prowlarr
-    container_name: arr-prowlarr
-    restart: unless-stopped
-    environment:
-      - PUID=99
-      - PGID=100
-      - UMASK=022
-      - TZ=Asia/Bangkok
-      - XDG_CONFIG_HOME=/config/xdg
-      - TMPDIR=/run/prowlarr-temp
-    volumes:
-      - /mnt/appdata/appdata/prowlarr:/config
-    ports:
-      - "9696:9696"
-    networks:
-      - arr-net
-  bazarr:
-    image: lscr.io/linuxserver/bazarr
-    container_name: arr-bazarr
-    restart: unless-stopped
-    environment:
-      - UMASK=022
-      - TZ=Asia/Bangkok
-      - PUID=99
-      - PGID=100
-    volumes:
-      - /mnt/appdata/appdata/bazarr:/config
-      - /mnt/remotes/videos/Movies:/media/Movies
-      - /mnt/remotes/videos/TVShows:/media/TVShows
-    ports:
-      - "6767:6767"
-    networks:
-      - arr-net
-  whisparr:
-    image: ghcr.io/hotio/whisparr:v3
-    container_name: arr-whisparr
-    restart: unless-stopped
-    environment:
-      - VPN_PROVIDER=generic
-      - VPN_NAMESERVERS=
-      - VPN_PIA_USER=
-      - TZ=Asia/Bangkok
-      - UNBOUND_NAMESERVERS=
-      - VPN_EXPOSE_PORTS_ON_LAN=
-      - VPN_PIA_PORT_FORWARD_PERSIST=false
-      - VPN_ENABLED=false
-      - VPN_LAN_NETWORK=
-      - VPN_LAN_LEAK_ENABLED=false
-      - VPN_AUTO_PORT_FORWARD=false
-      - VPN_HEALTHCHECK_ENABLED=false
-      - VPN_PIA_PASS=
-      - UNBOUND_ENABLED=false
-      - VPN_PORT_REDIRECTS=
-      - VPN_PIA_PREFERRED_REGION=
-      - VPN_PIA_DIP_TOKEN=
-      - PUID=99
-      - PGID=100
-      - UMASK=002
-      - PRIVOXY_ENABLED=false
-      - VPN_CONF=wg0
-      - APP_DIR=/app
-      - CONFIG_DIR=/config
-      - XDG_CONFIG_HOME=/config/.config
-      - XDG_DATA_HOME=/config/.local/share
-      - VPN_INTERFACE_PREFIXES=
-      - WEBUI_PORTS=6969/tcp
-    volumes:
-      - /mnt/appdata/appdata/whisparr:/config
-      - /mnt/remotes/torrents:/downloads
-      - /mnt/remotes/.x:/media/.x
-    ports:
-      - "6969:6969"
-      - "6996:6996"
-    networks:
-      - arr-net
   Cleanuparr:
     image: ghcr.io/cleanuparr/cleanuparr:latest
     container_name: arr-Cleanuparr
@@ -175,7 +40,7 @@ services:
     ports:
       - "11011:11011"
     networks:
-      - arr-net
+      - arr-network
   NewtArr:
     image: tobin2010/newtarr
     container_name: arr-NewtArr
@@ -188,7 +53,7 @@ services:
     ports:
       - "9705:9705"
     networks:
-      - arr-net
+      - arr-network
   Prismarr:
     image: shoshuo/prismarr:latest
     container_name: arr-Prismarr
@@ -215,7 +80,7 @@ services:
     ports:
       - "7070:7070"
     networks:
-      - arr-net
+      - arr-network
   Recommendarr:
     image: tannermiddleton/recommendarr:latest
     container_name: arr-Recommendarr
@@ -229,7 +94,7 @@ services:
     ports:
       - "3030:3000"
     networks:
-      - arr-net
+      - arr-network
   Trawl:
     image: ghcr.io/germondai/trawl:latest
     container_name: arr-Trawl
@@ -262,7 +127,7 @@ services:
       - "8191:8191"
       - "8192:8192"
     networks:
-      - arr-net
+      - arr-network
   MediaMedic:
     image: ghcr.io/bmj812/mediamedic:latest
     container_name: arr-MediaMedic
@@ -275,18 +140,18 @@ services:
     ports:
       - "8787:8787"
     networks:
-      - arr-net
+      - arr-network
   Lingarr:
     image: lingarr/lingarr:latest
     container_name: arr-Lingarr
     restart: unless-stopped
     environment:
-      - SONARR_URL=http://sonarr:8989
+      - SONARR_URL=http://arr-sonarr:8989
       - SERVICE_TYPE=libretranslate
       - TARGET_LANGUAGES=[{"name":"Vietnamese","code":"vi"}]
       - PGID=100
       - TZ=Asia/Bangkok
-      - RADARR_URL=http://radarr:7878
+      - RADARR_URL=http://arr-radarr:7878
       - DB_CONNECTION=mysql
       - RADARR_API_KEY=abc02da756914846a2e978ef3f3ca1e7
       - DB_HOST=192.168.100.40
@@ -307,9 +172,9 @@ services:
     ports:
       - "18080:8080"
     networks:
-      - arr-net
+      - arr-network
 
-  # ---- Seerr: request manager; reaches arr-net (downloads) + media (Jellyfin)
+  # ---- Seerr: request manager; reaches arr-network (downloads) + media-network (Jellyfin)
   seerr:
     image: ghcr.io/seerr-team/seerr:latest
     container_name: arr-seerr
@@ -318,10 +183,10 @@ services:
       - TZ=Asia/Ho_Chi_Minh
       - LOG_LEVEL=info
     volumes:
-      - /mnt/user/appdata/seerr:/app/config
-      - /mnt/user/appdata/seerr/logs:/app/config/logs
+      - /mnt/appdata/appdata/seerr:/app/config
+      - /mnt/appdata/appdata/seerr/logs:/app/config/logs
     ports:
       - "5055:5055"
     networks:
-      - arr-net
-      - media
+      - arr-network
+      - media-network
