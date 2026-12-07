@@ -1,0 +1,8 @@
+{
+  "name": "Arr_Companion",
+  "description": "B\u1ed9 *arr ph\u1ee5 tr\u1ee3 (companion): Cleanuparr, NewtArr, Prismarr, Recommendarr, Trawl, MediaMedic, Lingarr + Seerr qu\u1ea3n l\u00fd request. D\u00f9ng chung external network arr-network v\u1edbi Arr_Apps (k\u1ebft n\u1ed1i qua container_name arr-sonarr/arr-radarr); Seerr th\u00eam media-network \u0111\u1ec3 n\u1ed1i Jellyfin. Appdata gi\u1eef /mnt/appdata/appdata.",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/arr-companion.png",
+  "webui": "http://{IP}:11011/",
+  "category": "[\"Media\"]",
+  "readme_url": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/README.md"
+}

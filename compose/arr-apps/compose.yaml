@@ -1,0 +1,150 @@
+# =====================================================================
+# ARR-APPS - core *arr PVR stack on MOS
+#   Radarr, Sonarr, Lidarr, Prowlarr, Bazarr, Whisparr
+#   All attach to the shared external "arr-network" (create once on MOS)
+#   so companion apps (Arr_Companion stack) can reach them by
+#   container_name (e.g. http://arr-sonarr:8989).
+# Appdata kept at /mnt/appdata/appdata/<name> to preserve ChuTuoc data.
+# =====================================================================
+networks:
+  arr-network:        # EXTERNAL: shared with Arr_Companion (create once on MOS)
+    external: true
+
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr
+    container_name: arr-radarr
+    restart: unless-stopped
+    environment:
+      - PUID=99
+      - PGID=100
+      - UMASK=022
+      - TZ=Asia/Bangkok
+      - XDG_CONFIG_HOME=/config/xdg
+      - TMPDIR=/run/radarr-temp
+    volumes:
+      - /mnt/appdata/appdata/radarr:/config
+      - /mnt/remotes/torrents:/downloads
+      - /mnt/remotes/videos/Converted:/home
+      - /mnt/remotes/videos:/media
+    ports:
+      - "7878:7878"
+    networks:
+      - arr-network
+  sonarr:
+    image: lscr.io/linuxserver/sonarr
+    container_name: arr-sonarr
+    restart: unless-stopped
+    environment:
+      - UMASK=022
+      - TZ=Asia/Bangkok
+      - PUID=99
+      - PGID=100
+      - XDG_CONFIG_HOME=/config/xdg
+      - SONARR_CHANNEL=v4-stable
+      - SONARR_BRANCH=main
+      - TMPDIR=/run/sonarr-temp
+    volumes:
+      - /mnt/appdata/appdata/sonarr:/config
+      - /mnt/remotes/torrents:/downloads
+      - /mnt/remotes/videos/Converted:/home
+      - /mnt/remotes/videos:/media
+    ports:
+      - "8989:8989"
+    networks:
+      - arr-network
+  lidarr:
+    image: lscr.io/linuxserver/lidarr
+    container_name: arr-lidarr
+    restart: unless-stopped
+    environment:
+      - PUID=99
+      - PGID=100
+      - UMASK=022
+      - TZ=Asia/Bangkok
+      - XDG_CONFIG_HOME=/config/xdg
+      - TMPDIR=/run/lidarr-temp
+    volumes:
+      - /mnt/appdata/appdata/lidarr:/config
+      - /mnt/remotes/torrents:/downloads
+      - /mnt/remotes/musics:/music
+    ports:
+      - "8686:8686"
+    networks:
+      - arr-network
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr
+    container_name: arr-prowlarr
+    restart: unless-stopped
+    environment:
+      - PUID=99
+      - PGID=100
+      - UMASK=022
+      - TZ=Asia/Bangkok
+      - XDG_CONFIG_HOME=/config/xdg
+      - TMPDIR=/run/prowlarr-temp
+    volumes:
+      - /mnt/appdata/appdata/prowlarr:/config
+    ports:
+      - "9696:9696"
+    networks:
+      - arr-network
+  bazarr:
+    image: lscr.io/linuxserver/bazarr
+    container_name: arr-bazarr
+    restart: unless-stopped
+    environment:
+      - UMASK=022
+      - TZ=Asia/Bangkok
+      - PUID=99
+      - PGID=100
+    volumes:
+      - /mnt/appdata/appdata/bazarr:/config
+      - /mnt/remotes/videos/Movies:/media/Movies
+      - /mnt/remotes/videos/TVShows:/media/TVShows
+    ports:
+      - "6767:6767"
+    networks:
+      - arr-network
+  whisparr:
+    image: ghcr.io/hotio/whisparr:v3
+    container_name: arr-whisparr
+    restart: unless-stopped
+    environment:
+      - VPN_PROVIDER=generic
+      - VPN_NAMESERVERS=
+      - VPN_PIA_USER=
+      - TZ=Asia/Bangkok
+      - UNBOUND_NAMESERVERS=
+      - VPN_EXPOSE_PORTS_ON_LAN=
+      - VPN_PIA_PORT_FORWARD_PERSIST=false
+      - VPN_ENABLED=false
+      - VPN_LAN_NETWORK=
+      - VPN_LAN_LEAK_ENABLED=false
+      - VPN_AUTO_PORT_FORWARD=false
+      - VPN_HEALTHCHECK_ENABLED=false
+      - VPN_PIA_PASS=
+      - UNBOUND_ENABLED=false
+      - VPN_PORT_REDIRECTS=
+      - VPN_PIA_PREFERRED_REGION=
+      - VPN_PIA_DIP_TOKEN=
+      - PUID=99
+      - PGID=100
+      - UMASK=002
+      - PRIVOXY_ENABLED=false
+      - VPN_CONF=wg0
+      - APP_DIR=/app
+      - CONFIG_DIR=/config
+      - XDG_CONFIG_HOME=/config/.config
+      - XDG_DATA_HOME=/config/.local/share
+      - VPN_INTERFACE_PREFIXES=
+      - WEBUI_PORTS=6969/tcp
+    volumes:
+      - /mnt/appdata/appdata/whisparr:/config
+      - /mnt/remotes/torrents:/downloads
+      - /mnt/remotes/.x:/media/.x
+    ports:
+      - "6969:6969"
+      - "6996:6996"
+    networks:
+      - arr-network
