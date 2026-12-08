@@ -3,7 +3,6 @@
   "repo": "dub19/honcho-aio:latest",
   "registry": "https://hub.docker.com/r/dub19/honcho-aio",
   "network": "bridge",
-  "custom_ip": "172.17.0.5",
   "default_shell": "bash",
   "privileged": false,
   "extra_parameters": "--restart=unless-stopped",
@@ -76,12 +75,12 @@
     {
       "name": "LOCAL_BASE_URL",
       "key": "LOCAL_BASE_URL",
-      "value": "http://10.15.9.2:11434/v1",
+      "value": "http://192.168.100.199:11434/v1",
       "description": "",
       "required": false,
       "mask": false,
       "display": "advanced",
-      "default": "http://10.15.9.2:11434/v1"
+      "default": "http://192.168.100.199:11434/v1"
     },
     {
       "name": "LLM_OPENAI_API_KEY",
@@ -292,6 +291,16 @@
       "mask": false,
       "display": "advanced",
       "default": "/opt/uv/python"
+    },
+    {
+      "name": "S6_BEHAVIOUR_IF_STAGE2_FAILS",
+      "key": "S6_BEHAVIOUR_IF_STAGE2_FAILS",
+      "value": "0",
+      "description": "s6-overlay: 0 = continue if stage2 fails (fixes restart loop on honcho-aio s6-overlay 3.2.1.0)",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0"
     }
   ],
   "devices": [],
