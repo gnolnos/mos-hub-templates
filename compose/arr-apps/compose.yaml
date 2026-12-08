@@ -3,17 +3,54 @@
 #   Radarr, Sonarr, Lidarr, Prowlarr, Bazarr, Whisparr
 #   All attach to the shared external "arr-network" (create once on MOS)
 #   so companion apps (Arr_Companion stack) can reach them by
-#   container_name (e.g. http://arr-sonarr:8989).
+#   container_name (e.g. http://sonarr:8989).
 # Appdata kept at /mnt/appdata/appdata/<name> to preserve ChuTuoc data.
+# NFS volumes are slave mounts (driver: local + nfs) so the stack keeps
+# working when ThanhLong reboots (soft mount, auto-retry).
+# NOTE: device MUST use full "host:/path" form — mount.nfs on Devuan/MOS
+# cannot resolve an empty host (":/path" + addr= fails with
+# "protocol not supported" / "Failed to resolve server").
 # =====================================================================
 networks:
   arr-network:        # EXTERNAL: shared with Arr_Companion (create once on MOS)
     external: true
 
+volumes:
+  videos:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=10.15.9.2,nfsvers=4,rw,soft,timeo=50,retrans=2,actimeo=1"
+      device: "10.15.9.2:/mnt/user/videos"
+  converted_videos:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=10.15.9.2,nfsvers=4,rw,soft,timeo=50,retrans=2,actimeo=1"
+      device: "10.15.9.2:/mnt/user/videos/Converted"
+  torrents:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=10.15.9.2,nfsvers=4,rw,soft,timeo=50,retrans=2,actimeo=1"
+      device: "10.15.9.2:/mnt/user/torrents"
+  unfinished_torrents:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=10.15.9.2,nfsvers=4,rw,soft,timeo=50,retrans=2,actimeo=1"
+      device: "10.15.9.2:/mnt/user/unfinished_torrents"
+  musics:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "addr=10.15.9.2,nfsvers=4,rw,soft,timeo=50,retrans=2,actimeo=1"
+      device: "10.15.9.2:/mnt/user/musics"
+
 services:
   radarr:
     image: lscr.io/linuxserver/radarr
-    container_name: arr-radarr
+    container_name: radarr
     restart: unless-stopped
     environment:
       - PUID=99
@@ -24,16 +61,16 @@ services:
       - TMPDIR=/run/radarr-temp
     volumes:
       - /mnt/appdata/appdata/radarr:/config
-      - /mnt/remotes/torrents:/downloads
-      - /mnt/remotes/videos/Converted:/home
-      - /mnt/remotes/videos:/media
+      - unfinished_torrents:/downloads
+      - converted_videos:/home
+      - videos:/media
     ports:
       - "7878:7878"
     networks:
       - arr-network
   sonarr:
     image: lscr.io/linuxserver/sonarr
-    container_name: arr-sonarr
+    container_name: sonarr
     restart: unless-stopped
     environment:
       - UMASK=022
@@ -46,16 +83,16 @@ services:
       - TMPDIR=/run/sonarr-temp
     volumes:
       - /mnt/appdata/appdata/sonarr:/config
-      - /mnt/remotes/torrents:/downloads
-      - /mnt/remotes/videos/Converted:/home
-      - /mnt/remotes/videos:/media
+      - unfinished_torrents:/downloads
+      - converted_videos:/home
+      - videos:/media
     ports:
       - "8989:8989"
     networks:
       - arr-network
   lidarr:
     image: lscr.io/linuxserver/lidarr
-    container_name: arr-lidarr
+    container_name: lidarr
     restart: unless-stopped
     environment:
       - PUID=99
@@ -66,15 +103,15 @@ services:
       - TMPDIR=/run/lidarr-temp
     volumes:
       - /mnt/appdata/appdata/lidarr:/config
-      - /mnt/remotes/torrents:/downloads
-      - /mnt/remotes/musics:/music
+      - unfinished_torrents:/downloads
+      - musics:/music
     ports:
       - "8686:8686"
     networks:
       - arr-network
   prowlarr:
     image: lscr.io/linuxserver/prowlarr
-    container_name: arr-prowlarr
+    container_name: prowlarr
     restart: unless-stopped
     environment:
       - PUID=99
@@ -91,7 +128,7 @@ services:
       - arr-network
   bazarr:
     image: lscr.io/linuxserver/bazarr
-    container_name: arr-bazarr
+    container_name: bazarr
     restart: unless-stopped
     environment:
       - UMASK=022
@@ -100,15 +137,14 @@ services:
       - PGID=100
     volumes:
       - /mnt/appdata/appdata/bazarr:/config
-      - /mnt/remotes/videos/Movies:/media/Movies
-      - /mnt/remotes/videos/TVShows:/media/TVShows
+      - videos:/media
     ports:
       - "6767:6767"
     networks:
       - arr-network
   whisparr:
     image: ghcr.io/hotio/whisparr:v3
-    container_name: arr-whisparr
+    container_name: whisparr
     restart: unless-stopped
     environment:
       - VPN_PROVIDER=generic
@@ -141,8 +177,7 @@ services:
       - WEBUI_PORTS=6969/tcp
     volumes:
       - /mnt/appdata/appdata/whisparr:/config
-      - /mnt/remotes/torrents:/downloads
-      - /mnt/remotes/.x:/media/.x
+      - unfinished_torrents:/downloads
     ports:
       - "6969:6969"
       - "6996:6996"
