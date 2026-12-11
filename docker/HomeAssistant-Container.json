@@ -1,0 +1,62 @@
+{
+  "name": "Home Assistant Container",
+  "repo": "ghcr.io/home-assistant/home-assistant:stable",
+  "registry": "https://ghcr.io/home-assistant/home-assistant",
+  "network": "bridge",
+  "custom_ip": "192.168.100.200",
+  "default_shell": "sh",
+  "privileged": true,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8123]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/home-assistant.png",
+  "category": "HomeAutomation: Tools:Utilities",
+  "project": "https://www.home-assistant.io/",
+  "support": "https://community.home-assistant.io/",
+  "readme_url": "https://www.home-assistant.io/installation/",
+  "description": "Home Assistant Core in a container (no Supervisor). Config in /mnt/appdata/appdata/homeassistant/config - copy the ThanhLong folder as-is and the instance comes back with its automations, add-ons are not available on this flavour. Uses hassPostgres for the recorder if you set DB_HOSTNAME to the host IP.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/homeassistant/config",
+      "container": "/config",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Media",
+      "host": "/mnt/appdata/appdata/homeassistant/media",
+      "container": "/media",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8123/tcp",
+      "host": "8123",
+      "container": "8123",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TZ",
+      "key": "TZ",
+      "value": "Asia/Ho_Chi_Minh",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "Asia/Ho_Chi_Minh"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

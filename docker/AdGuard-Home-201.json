@@ -1,0 +1,136 @@
+{
+  "name": "Adguard Home 201",
+  "repo": "adguard/adguardhome",
+  "registry": "https://hub.docker.com/r/adguard/adguardhome",
+  "network": "bridge",
+  "custom_ip": "192.168.100.201",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:3000]/",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/adguard-home.png",
+  "category": "Network",
+  "project": "https://github.com/AdguardTeam/AdGuardHome",
+  "support": "https://github.com/AdguardTeam/AdGuardHome/issues",
+  "readme_url": "https://github.com/AdguardTeam/AdGuardHome#readme",
+  "description": "AdGuard Home 201 - secondary DNS resolver for the fleet (network-wide ad & tracker blocking). Same layout as AdGuard Home 202: config in conf/, query log and stats in workingdir/, so appdata can be copied straight from ThanhLong.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Opt Adguardhome Conf",
+      "host": "/mnt/appdata/appdata/adguard201/config",
+      "container": "/opt/adguardhome/conf",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Opt Adguardhome Work",
+      "host": "/mnt/appdata/appdata/adguard201/workingdir",
+      "container": "/opt/adguardhome/work",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 3000/tcp",
+      "host": "3000",
+      "container": "3000",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 53/tcp",
+      "host": "53",
+      "container": "53",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 53/udp",
+      "host": "53",
+      "container": "53",
+      "protocol": "udp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 80/tcp",
+      "host": "80",
+      "container": "80",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 443/tcp",
+      "host": "443",
+      "container": "443",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 853/tcp",
+      "host": "853",
+      "container": "853",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 853/udp",
+      "host": "853",
+      "container": "853",
+      "protocol": "udp",
+      "description": "",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TCP_PORT_3000",
+      "key": "TCP_PORT_3000",
+      "value": "3000",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "3000"
+    },
+    {
+      "name": "TCP_PORT_53",
+      "key": "TCP_PORT_53",
+      "value": "53",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "53"
+    },
+    {
+      "name": "UDP_PORT_53",
+      "key": "UDP_PORT_53",
+      "value": "53",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "53"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

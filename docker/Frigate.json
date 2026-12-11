@@ -1,0 +1,152 @@
+{
+  "name": "Frigate",
+  "repo": "ghcr.io/blakeblackshear/frigate:stable-tensorrt",
+  "registry": "https://ghcr.io/blakeblackshear/frigate",
+  "network": "bridge",
+  "custom_ip": "192.168.100.108",
+  "default_shell": "sh",
+  "privileged": true,
+  "extra_parameters": "--shm-size=256m --restart=unless-stopped --runtime=nvidia",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:5000]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/frigate.png",
+  "category": "Media",
+  "project": "https://github.com/blakeblackshear/frigate",
+  "support": "https://github.com/blakeblackshear/frigate/discussions",
+  "readme_url": "https://docs.frigate.video/",
+  "description": "Local NVR with AI object detection (TensorRT build). Recordings live in /mnt/data/frigate. Requires an NVIDIA GPU for the tensorrt tag, and a Coral USB accelerator is passed through /dev/bus/usb.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/frigate/config",
+      "container": "/config",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Media",
+      "host": "/mnt/data/frigate",
+      "container": "/media/frigate",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Localtime",
+      "host": "/etc/localtime",
+      "container": "/etc/localtime",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 5000/tcp",
+      "host": "5000",
+      "container": "5000",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 8971/tcp",
+      "host": "8971",
+      "container": "8971",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 8554/tcp",
+      "host": "8554",
+      "container": "8554",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 8555/tcp",
+      "host": "8555",
+      "container": "8555",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 8555/udp",
+      "host": "8555",
+      "container": "8555",
+      "protocol": "udp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "FRIGATE_RTSP_PASSWORD",
+      "key": "FRIGATE_RTSP_PASSWORD",
+      "value": null,
+      "description": "Password for go2rtc RTSP restream.",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "PLUS_API_KEY",
+      "key": "PLUS_API_KEY",
+      "value": null,
+      "description": "Frigate+ API key (optional).",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "NVIDIA_VISIBLE_DEVICES",
+      "key": "NVIDIA_VISIBLE_DEVICES",
+      "value": "all",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "all"
+    },
+    {
+      "name": "NVIDIA_DRIVER_CAPABILITIES",
+      "key": "NVIDIA_DRIVER_CAPABILITIES",
+      "value": "compute,utility,video",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "compute,utility,video"
+    },
+    {
+      "name": "LIBVA_DRIVER_NAME",
+      "key": "LIBVA_DRIVER_NAME",
+      "value": "nvidia",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "nvidia"
+    }
+  ],
+  "devices": [
+    {
+      "name": "Coral USB",
+      "host": "/dev/bus/usb",
+      "container": "/dev/bus/usb",
+      "description": ""
+    }
+  ],
+  "labels": []
+}

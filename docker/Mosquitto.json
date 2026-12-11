@@ -1,0 +1,58 @@
+{
+  "name": "Mosquitto",
+  "repo": "eclipse-mosquitto:2",
+  "registry": "https://hub.docker.com/_/eclipse-mosquitto",
+  "network": "bridge",
+  "custom_ip": "192.168.100.105",
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": null,
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/mosquitto.png",
+  "category": "HomeAutomation: Tools:Utilities",
+  "project": "https://mosquitto.org/",
+  "support": "https://github.com/eclipse-mosquitto/mosquitto/issues",
+  "readme_url": "https://mosquitto.org/man/mosquitto-conf-5.html",
+  "description": "MQTT broker for Zigbee2MQTT, Home Assistant and the ESPHome devices. config/mosquitto.conf must already exist in appdata (copy it from ThanhLong); the image refuses to start with a writable config directory and no listener defined.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Mosquitto Config",
+      "host": "/mnt/appdata/appdata/mqtt/config",
+      "container": "/mosquitto/config",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Mosquitto Data",
+      "host": "/mnt/appdata/appdata/mqtt/data",
+      "container": "/mosquitto/data",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Mosquitto Log",
+      "host": "/mnt/appdata/appdata/mqtt/log",
+      "container": "/mosquitto/log",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 1883/tcp",
+      "host": "1883",
+      "container": "1883",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [],
+  "devices": [],
+  "labels": []
+}
