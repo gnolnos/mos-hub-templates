@@ -1,0 +1,85 @@
+{
+  "name": "Zigbee2MQTT",
+  "repo": "koenkk/zigbee2mqtt:latest",
+  "registry": "https://hub.docker.com/r/koenkk/zigbee2mqtt",
+  "network": "bridge",
+  "custom_ip": "192.168.100.242",
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8080]/",
+  "icon": "https://raw.githubusercontent.com/Koenkk/zigbee2mqtt/master/images/logo.png",
+  "category": "HomeAutomation: Tools:Utilities",
+  "project": "https://github.com/Koenkk/zigbee2mqtt",
+  "support": "https://github.com/Koenkk/zigbee2mqtt/issues",
+  "readme_url": "https://www.zigbee2mqtt.io/guide/getting-started/",
+  "description": "Zigbee2MQTT - bridge your Zigbee devices to MQTT without a vendor gateway. Runs on a macvlan address so the front end is reachable directly on the LAN. The USB coordinator must be passed through as a device; use the stable /dev/serial/by-id path. Edit configuration.yaml in the appdata folder to set the MQTT server and the serial adapter: for a SONOFF ZBDongle-E (EFR32MG21) use adapter: ember, for a ZBDongle-P / CC2652 use adapter: zstack. 'adapter: auto' is rejected by current releases. Start the container once and the config file is generated for you.",
+  "donate": "https://github.com/sponsors/gnolnos",
+  "requires": null,
+  "paths": [
+    {
+      "name": "Appdata",
+      "host": "/mnt/appdata/appdata/zigbee2mqtt",
+      "container": "/app/data",
+      "description": "Holds configuration.yaml, the device database and the coordinator backup. Required.",
+      "required": true
+    },
+    {
+      "name": "Udev",
+      "host": "/run/udev",
+      "container": "/run/udev",
+      "description": "Read-only udev data so the container can resolve serial device paths.",
+      "required": false
+    }
+  ],
+  "ports": [
+    {
+      "name": "Frontend",
+      "host": "8080",
+      "container": "8080",
+      "protocol": "tcp",
+      "description": "Web front end. With a macvlan address it is reached at the container IP, not through a host port mapping.",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "Timezone",
+      "key": "TZ",
+      "value": "Asia/Ho_Chi_Minh",
+      "description": "Container timezone.",
+      "required": false,
+      "mask": false,
+      "display": "always",
+      "default": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "name": "Serial port",
+      "key": "ZIGBEE2MQTT_CONFIG_SERIAL_PORT",
+      "value": "/dev/ttyACM0",
+      "description": "Path to the Zigbee coordinator inside the container. Must match the device mapping below.",
+      "required": false,
+      "mask": false,
+      "display": "always",
+      "default": "/dev/ttyACM0"
+    }
+  ],
+  "devices": [
+    {
+      "name": "Zigbee Coordinator (by-id)",
+      "host": "/dev/serial/by-id/usb-ITEAD_SONOFF_Zigbee_3.0_USB_Dongle_Plus_V2_20220718184635-if00",
+      "container": "/dev/ttyACM0",
+      "description": "Stable by-id path of the USB coordinator. Verify yours with: ls -l /dev/serial/by-id/ and change this entry to match."
+    },
+    {
+      "name": "Zigbee Coordinator (ttyACM0)",
+      "host": "/dev/ttyACM0",
+      "container": "/dev/ttyACM0",
+      "description": "Fallback mapping in case the by-id path differs on this host."
+    }
+  ],
+  "labels": []
+}
