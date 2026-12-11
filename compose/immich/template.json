@@ -1,0 +1,8 @@
+{
+  "name": "Immich",
+  "description": "Immich - self-hosted photo & video backup: immich-server + machine-learning + postgres (vectorchord) + valkey. Base compose is CPU-only; add compose.gpu-nvidia.yaml for CUDA ML and NVENC transcoding. Data paths live in .env so an existing ThanhLong library can be rsynced straight into place.",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/immich.png",
+  "webui": "http://{IP}:2283/",
+  "category": "[\"Media\"]",
+  "readme_url": "https://github.com/gnolnos/mos-hub-templates/tree/main/compose/immich"
+}

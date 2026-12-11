@@ -1,0 +1,427 @@
+{
+  "name": "Hermes Agent",
+  "repo": "nousresearch/hermes-agent:latest",
+  "registry": "https://ghcr.io/nousresearch/hermes-agent",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--shm-size=2g --user 0:0 --hostname=hermes-agent --restart=unless-stopped",
+  "post_parameters": "gateway run",
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:9119]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/hermes-agent.png",
+  "category": "AI",
+  "project": "https://github.com/NousResearch/hermes-agent",
+  "support": "https://github.com/NousResearch/hermes-agent/issues",
+  "readme_url": "https://github.com/NousResearch/hermes-agent#readme",
+  "description": "Self-improving AI agent (Nous Research) with built-in tools, memory, and multi-platform gateways. Data lives in /mnt/appdata/appdata/hermes-agent/.hermes; the optional vault path can point at a synced Obsidian folder. Talks to Ollama via OLLAMA_BASE_URL.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/appdata/appdata/hermes-agent/.hermes",
+      "container": "/opt/data",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Vault",
+      "host": "/mnt/data/phansonlong/obsidian/Hermes",
+      "container": "/opt/data/vault",
+      "description": "",
+      "required": false
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 9119/tcp",
+      "host": "9119",
+      "container": "9119",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 18642/tcp",
+      "host": "18642",
+      "container": "18642",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 9900/tcp",
+      "host": "9900",
+      "container": "9900",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9901/tcp",
+      "host": "9901",
+      "container": "9901",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9902/tcp",
+      "host": "9902",
+      "container": "9902",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9903/tcp",
+      "host": "9903",
+      "container": "9903",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9904/tcp",
+      "host": "9904",
+      "container": "9904",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9905/tcp",
+      "host": "9905",
+      "container": "9905",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9906/tcp",
+      "host": "9906",
+      "container": "9906",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9907/tcp",
+      "host": "9907",
+      "container": "9907",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9908/tcp",
+      "host": "9908",
+      "container": "9908",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9909/tcp",
+      "host": "9909",
+      "container": "9909",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "Port 9910/tcp",
+      "host": "9910",
+      "container": "9910",
+      "protocol": "tcp",
+      "description": "",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TZ",
+      "key": "TZ",
+      "value": "Asia/Ho_Chi_Minh",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "name": "HERMES_HOME",
+      "key": "HERMES_HOME",
+      "value": "/opt/data",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "/opt/data"
+    },
+    {
+      "name": "API_SERVER_ENABLED",
+      "key": "API_SERVER_ENABLED",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "true"
+    },
+    {
+      "name": "API_SERVER_HOST",
+      "key": "API_SERVER_HOST",
+      "value": "0.0.0.0",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "0.0.0.0"
+    },
+    {
+      "name": "API_SERVER_PORT",
+      "key": "API_SERVER_PORT",
+      "value": "8642",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "8642"
+    },
+    {
+      "name": "API_SERVER_KEY",
+      "key": "API_SERVER_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "HERMES_DASHBOARD",
+      "key": "HERMES_DASHBOARD",
+      "value": "true",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "false"
+    },
+    {
+      "name": "HERMES_DASHBOARD_BASIC_AUTH_USERNAME",
+      "key": "HERMES_DASHBOARD_BASIC_AUTH_USERNAME",
+      "value": "quantrivien",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "quantrivien"
+    },
+    {
+      "name": "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD",
+      "key": "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "TELEGRAM_BOT_TOKEN",
+      "key": "TELEGRAM_BOT_TOKEN",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "TELEGRAM_ALLOWED_USERS",
+      "key": "TELEGRAM_ALLOWED_USERS",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "DISCORD_BOT_TOKEN",
+      "key": "DISCORD_BOT_TOKEN",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "OLLAMA_BASE_URL",
+      "key": "OLLAMA_BASE_URL",
+      "value": "http://ollama:11434",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "http://ollama:11434"
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "key": "OPENAI_API_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "OPENROUTER_API_KEY",
+      "key": "OPENROUTER_API_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "key": "ANTHROPIC_API_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "GOOGLE_API_KEY",
+      "key": "GOOGLE_API_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "DEEPSEEK_API_KEY",
+      "key": "DEEPSEEK_API_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "GROQ_API_KEY",
+      "key": "GROQ_API_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "HF_TOKEN",
+      "key": "HF_TOKEN",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "TAVILY_API_KEY",
+      "key": "TAVILY_API_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "EXA_API_KEY",
+      "key": "EXA_API_KEY",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "SUDO_PASSWORD",
+      "key": "SUDO_PASSWORD",
+      "value": null,
+      "description": "",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "HERMES_UID",
+      "key": "HERMES_UID",
+      "value": "99",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "99"
+    },
+    {
+      "name": "HERMES_GID",
+      "key": "HERMES_GID",
+      "value": "100",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "100"
+    },
+    {
+      "name": "UMASK",
+      "key": "UMASK",
+      "value": "022",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "000"
+    }
+  ],
+  "devices": [
+    {
+      "name": "TUN",
+      "host": "/dev/net/tun",
+      "container": "/dev/net/tun",
+      "description": ""
+    }
+  ],
+  "labels": []
+}

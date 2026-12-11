@@ -1,0 +1,51 @@
+{
+  "name": "Hass Configurator",
+  "repo": "causticlab/hass-configurator-docker:x86_64",
+  "registry": "https://hub.docker.com/r/causticlab/hass-configurator-docker",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:3218]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/home-assistant.png",
+  "category": "HomeAutomation: Tools:Utilities",
+  "project": "https://github.com/danielperna84/hass-configurator",
+  "support": "https://github.com/danielperna84/hass-configurator/issues",
+  "readme_url": "https://github.com/danielperna84/hass-configurator#readme",
+  "description": "Web editor for the Home Assistant configuration folder. Mounts the same config directory as Home Assistant, so edits land in the live instance.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/hass-configurator",
+      "container": "/config",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Hass Config",
+      "host": "/mnt/appdata/appdata/homeassistant/config",
+      "container": "/hass-config",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 3218/tcp",
+      "host": "3218",
+      "container": "3218",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [],
+  "devices": [],
+  "labels": []
+}

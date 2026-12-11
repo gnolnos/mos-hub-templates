@@ -1,0 +1,55 @@
+{
+  "name": "AdGuard Buddy",
+  "repo": "ghcr.io/chrizzo84/adguard-buddy:latest",
+  "registry": "https://ghcr.io/chrizzo84/adguard-buddy",
+  "network": "bridge",
+  "custom_ip": "192.168.100.205",
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:3000]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/adguard-buddy.png",
+  "category": "Network",
+  "project": "https://github.com/chrizzo84/adguard-buddy",
+  "support": "https://github.com/chrizzo84/adguard-buddy/issues",
+  "readme_url": "https://github.com/chrizzo84/adguard-buddy#readme",
+  "description": "AdGuard Buddy keeps several AdGuard Home instances in sync (rewrites, filters, clients) and monitors their health. Point it at the AdGuard Home API of each node.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "App Data",
+      "host": "/mnt/appdata/appdata/adguard-buddy",
+      "container": "/app/.data",
+      "description": "",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 3000/tcp",
+      "host": "3000",
+      "container": "3000",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "ADGUARD_BUDDY_ENCRYPTION_KEY",
+      "key": "ADGUARD_BUDDY_ENCRYPTION_KEY",
+      "value": null,
+      "description": "32-byte base64 key used to encrypt stored AdGuard credentials.",
+      "required": true,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

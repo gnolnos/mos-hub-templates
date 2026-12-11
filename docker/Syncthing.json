@@ -1,0 +1,126 @@
+{
+  "name": "Syncthing",
+  "repo": "lscr.io/linuxserver/syncthing",
+  "registry": "https://hub.docker.com/r/linuxserver/syncthing",
+  "network": "bridge",
+  "custom_ip": "192.168.100.3",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:8384]",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/syncthing.png",
+  "category": "Tools",
+  "project": "https://syncthing.net/",
+  "support": "https://github.com/linuxserver/docker-syncthing/issues",
+  "readme_url": "https://docs.linuxserver.io/images/docker-syncthing/",
+  "description": "Continuous file sync (LinuxServer image). Syncs the Obsidian vault and the personal profile folder; PUID/PGID must match the owner of the data on the MOS host or the folders come back read-only.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/appdata/appdata/syncthing",
+      "container": "/config",
+      "description": "",
+      "required": true
+    },
+    {
+      "name": "Profile",
+      "host": "/mnt/data/phansonlong/Profile",
+      "container": "/data1",
+      "description": "",
+      "required": false
+    },
+    {
+      "name": "Obsidian",
+      "host": "/mnt/data/phansonlong/obsidian",
+      "container": "/data2",
+      "description": "",
+      "required": false
+    }
+  ],
+  "ports": [
+    {
+      "name": "Port 8384/tcp",
+      "host": "8384",
+      "container": "8384",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 22000/tcp",
+      "host": "22000",
+      "container": "22000",
+      "protocol": "tcp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 22000/udp",
+      "host": "22000",
+      "container": "22000",
+      "protocol": "udp",
+      "description": "",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "Port 21027/udp",
+      "host": "21027",
+      "container": "21027",
+      "protocol": "udp",
+      "description": "",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "PUID",
+      "key": "PUID",
+      "value": "1000",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "99"
+    },
+    {
+      "name": "PGID",
+      "key": "PGID",
+      "value": "1000",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "100"
+    },
+    {
+      "name": "UMASK",
+      "key": "UMASK",
+      "value": "022",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "022"
+    },
+    {
+      "name": "TZ",
+      "key": "TZ",
+      "value": "Asia/Ho_Chi_Minh",
+      "description": "",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "Asia/Ho_Chi_Minh"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

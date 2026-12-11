@@ -15,12 +15,27 @@ In MOS: **Settings → System Configuration → MOS Hub Settings** → add `http
 | [Wyoming Vietnamese ASR](https://github.com/gnolnos/Wyoming-Vietnamese-ASR) | 10301 / 8090 | `gnolnos/wyoming-vietnamese-asr:latest` | AI | Vietnamese STT; `MODE=wyoming` or `MODE=fastapi` |
 | [WhisperX ASR Service](https://github.com/murtaza-nasir/whisperx-asr-service) | 9000 | `learnedmachine/whisperx-asr-service:latest` | AI | Word timestamps + diarization; needs `HF_TOKEN` |
 | [Optimisarr (dev)](https://github.com/gnolnos/optimisarr) | 8787 | `ghcr.io/gnolnos/optimisarr:dev` | Media | FFmpeg optimiser DEV build (signed A/B streaming, live job detail) — test, not production |
+| [AdGuard Home 201](https://github.com/AdguardTeam/AdGuardHome) | 53/tcp+udp, 3000 | `adguard/adguardhome` | Network | Secondary DNS resolver (macvlan `.201`), appdata layout from ThanhLong |
+| [AdGuard Buddy](https://github.com/chrizzo84/adguard-buddy) | 3000 | `ghcr.io/chrizzo84/adguard-buddy:latest` | Network | Syncs + monitors several AdGuard Home instances (macvlan `.205`) |
+| [Chromium](https://github.com/ich777/docker-chrome) | 8080 | `ghcr.io/ich777/chrome` | Tools | Headless Chromium with noVNC, `--shm-size=2G` |
+| [Frigate](https://github.com/blakeblackshear/frigate) | 5000, 8554, 8555, 8971 | `ghcr.io/blakeblackshear/frigate:stable-tensorrt` | Media | NVR + AI detection; NVIDIA runtime, Coral USB passthrough |
+| [Home Assistant Container](https://www.home-assistant.io/) | 8123 | `ghcr.io/home-assistant/home-assistant:stable` | HomeAutomation | Core flavour (no Supervisor), macvlan `.200`, config copied from ThanhLong |
+| [Hass Configurator](https://github.com/danielperna84/hass-configurator) | 3218 | `causticlab/hass-configurator-docker:x86_64` | HomeAutomation | Web editor for the HA config folder |
+| [Hass Postgres](https://hub.docker.com/_/postgres) | 5432 | `postgres:15-alpine` | Database | HA recorder DB (replaces SQLite history) |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | 9119, 8642, 9900-9910 | `nousresearch/hermes-agent:latest` | AI | Agent + dashboard + multi-platform gateways, A2A ports optional |
+| [Komodo Periphery](https://github.com/moghtech/komodo) | 8120 | `ghcr.io/moghtech/komodo-periphery:2` | Dev | Connect a MOS node to Komodo Core (docker socket + `/mnt`) |
+| [Mosquitto](https://mosquitto.org/) | 1883 | `eclipse-mosquitto:2` | HomeAutomation | MQTT broker for Z2M / ESPHome / HA (macvlan `.105`) |
+| [Nextcloud AIO](https://github.com/nextcloud/all-in-one) | 8080, 11000 | `nextcloud/all-in-one:latest` | Hosting | Master container only — it pulls and manages the whole stack |
+| [Ollama](https://github.com/ollama/ollama) | 11434 | `ollama/ollama` | AI | Local LLM runtime, models in `/mnt/appdata/appdata/ollama` |
+| [RackPeek](https://github.com/aptacode/rackpeek) | 8080 | `aptacode/rackpeek:latest` | Tools | Homelab inventory / rack documentation (macvlan `.2`) |
+| [Syncthing](https://syncthing.net/) | 8384, 22000, 21027 | `lscr.io/linuxserver/syncthing` | Tools | Syncs Obsidian vault + profile folder (macvlan `.3`) |
 
 ### Compose stacks
 
 | Stack | Service | Ports | Notes |
 |-------|---------|-------|-------|
 | [PolyVoice](compose/PolyVoice/README.md) | dubbing pipeline: WhisperX + WyViet-ASR + Piper + bridge + Ollama | 9000, 8090/10301, 5002, 10200, 11434 | Chain lồng tiếng đa ngôn ngữ; CPU, NVIDIA GPU, AMD/ROCm |
+| [Immich](compose/immich/README.md) | photo & video backup: server + ML + postgres(vectorchord) + valkey | 2283 | CPU base, optional `compose.gpu-nvidia.yaml` (CUDA ML + NVENC) |
 
 ## Repository layout
 
@@ -51,7 +66,7 @@ README.md
 
 ## Conventions
 
-- Standard host path `/mnt/cache/appdata/<app>` for persistent data (portable across MOS installs).
+- Standard host path `/mnt/appdata/appdata/<app>` for persistent data (matches the `appdata` pool on these Unraid/MOS boxes; `/mnt/data/<app>` for bulk media rsynced off ThanhLong).
 - `maintainer.json` — `{"maintainer": "Phan Son Long", "donation": "https://github.com/sponsors/gnolnos"}`.
 - Categories use exact MOS spellings (e.g. `AI`, `Hosting`).
 
