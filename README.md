@@ -90,3 +90,13 @@ Các stack chuyển từ unRAID ChuTuoc sang MOS, **appdata giữ nguyên `/mnt/
 > **Seerr** trong arr-suite nối **2 networks**: `arr-net` (nói chuyện radarr/sonarr) và `media` (network **external** chung Jellyfin). Tạo `media` một lần trên MOS (bridge) rồi attach Jellyfin vào.
 > **Sidecar** (fastapi-vietnamese-asr, piper-fastapi-wrapper) dùng `network_mode: container:` để gắn vòng đời với app mẹ — mẹ tắt là wrapper tắt.
 > Jellyfin là template riêng `docker/Jellyfin.json`, mount `/mnt/user/Migration_Zone/media`, join network `media` khi cần cho Seerr.
+
+## Plugins
+
+Feed for **MOS → Plugins → MOS Hub** (not Docker).
+
+| Plugin | Source | Install | Notes |
+|--------|--------|---------|-------|
+| Custom WebUI CSS | [gnolnos/mos-custom-css](https://github.com/gnolnos/mos-custom-css) | `plugins/custom-css.json` | Global + dark + light CSS sheets injected into every WebUI page, assets served from the flash drive, CSS kept on flash so it survives updates. Ships ported unRAID glass themes (red / purple / blue / green, dark + light). |
+
+Templates live in `plugins/*.json` (same schema as [ich777/mos-templates](https://github.com/ich777/mos-templates)); the `.deb` comes from the plugin repo's GitHub release assets, so a new tag publishes an update without touching this repo.
