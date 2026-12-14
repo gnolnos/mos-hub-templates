@@ -1,0 +1,8 @@
+{
+  "name": "Authentik",
+  "description": "Authentik - self-hosted identity provider (SSO, OAuth2/OIDC, SAML, LDAP outpost): server + worker + PostgreSQL 16. Dữ liệu bind-mount trên pool appdata (/mnt/appdata/appdata/authentik/...) nên backup chỉ cần copy 1 thư mục. Bản thay thế cho stack authentik cũ chạy trên HuyenVu qua Komodo (/etc/komodo/stacks/authentik). Nhớ sửa PG_PASS + AUTHENTIK_SECRET_KEY trong .env trước khi Start.",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/authentik.png",
+  "webui": "http://{IP}:9000/",
+  "category": "[\"Hosting\"]",
+  "readme_url": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/compose/authentik/README.md"
+}

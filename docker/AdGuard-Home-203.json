@@ -1,0 +1,116 @@
+{
+  "name": "AdGuard Home 203",
+  "repo": "adguard/adguardhome:latest",
+  "registry": "https://hub.docker.com/r/adguard/adguardhome",
+  "network": "bridge",
+  "custom_ip": "192.168.100.203",
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--restart=unless-stopped",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:3000]/",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/adguard-home.png",
+  "category": "Network",
+  "project": "https://github.com/AdguardTeam/AdGuardHome",
+  "support": "https://github.com/AdguardTeam/AdGuardHome/issues",
+  "readme_url": "https://github.com/AdguardTeam/AdGuardHome#readme",
+  "description": "AdGuard Home 203 - network-wide DNS ad/tracker blocker on its own LAN address (macvlan 192.168.100.203). This is the container that used to run on HuyenVu (.198, Komodo stack 'adguard-home-203'); the template keeps the same name, address and config layout so the instance can be recreated 1:1 on another node. Config lives in appdata/adguard203/config/AdGuardHome.yaml (filters, rewrites, upstream DNS, admin login), query log and stats in appdata/adguard203/workingdir/. If 192.168.100.203 is already used by another device, edit custom_ip (or use the AdGuard Home 202 template) before installing - two macvlan containers on the same address fight over the ARP entry.",
+  "donate": null,
+  "requires": null,
+  "paths": [
+    {
+      "name": "Opt Adguardhome Conf",
+      "host": "/mnt/appdata/appdata/adguard203/config",
+      "container": "/opt/adguardhome/conf",
+      "description": "Holds AdGuardHome.yaml - filters, rewrites, upstream DNS and the admin account. Copy this folder from the old node to keep your rules.",
+      "required": true
+    },
+    {
+      "name": "Opt Adguardhome Work",
+      "host": "/mnt/appdata/appdata/adguard203/workingdir",
+      "container": "/opt/adguardhome/work",
+      "description": "Query log, statistics and filters cache. Safe to start empty - AdGuard recreates it.",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "WebUI (setup + admin)",
+      "host": "3000",
+      "container": "3000",
+      "protocol": "tcp",
+      "description": "Setup wizard on first boot; the admin UI listens here too while the YAML keeps http address 0.0.0.0:3000.",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "DNS TCP",
+      "host": "53",
+      "container": "53",
+      "protocol": "tcp",
+      "description": "Plain DNS over TCP.",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "DNS UDP",
+      "host": "53",
+      "container": "53",
+      "protocol": "udp",
+      "description": "Plain DNS over UDP - the one your clients use.",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "HTTP UI",
+      "host": "80",
+      "container": "80",
+      "protocol": "tcp",
+      "description": "Where the admin UI moves after the setup wizard (default in a fresh YAML).",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "DNS-over-HTTPS",
+      "host": "443",
+      "container": "443",
+      "protocol": "tcp",
+      "description": "DoH endpoint (only if enabled in AdGuardHome.yaml).",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "DNS-over-QUIC",
+      "host": "5443",
+      "container": "5443",
+      "protocol": "udp",
+      "description": "DoQ endpoint (only if enabled).",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "DNS-over-TLS",
+      "host": "853",
+      "container": "853",
+      "protocol": "tcp",
+      "description": "DoT endpoint (only if enabled).",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "TZ",
+      "key": "TZ",
+      "value": "Asia/Ho_Chi_Minh",
+      "description": "Timezone for log timestamps.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": "Asia/Ho_Chi_Minh"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}

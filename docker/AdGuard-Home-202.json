@@ -1,5 +1,5 @@
 {
-  "name": "Adguard Home 202",
+  "name": "AdGuard Home 202",
   "repo": "adguard/adguardhome:latest",
   "registry": "https://hub.docker.com/r/adguard/adguardhome",
   "network": "bridge",
@@ -9,13 +9,13 @@
   "extra_parameters": "--restart=unless-stopped",
   "post_parameters": null,
   "cpu_set": null,
-  "web_ui_url": "http://[IP]:[PORT:3000]",
-  "icon": "https://raw.githubusercontent.com/SiwatINC/unraid-ca-repository/master/icons/adguard.png",
-  "category": "Tools",
+  "web_ui_url": "http://[IP]:[PORT:3000]/",
+  "icon": "https://raw.githubusercontent.com/gnolnos/mos-hub-templates/main/images/adguard-home.png",
+  "category": "Network",
   "project": "https://github.com/AdguardTeam/AdGuardHome",
   "support": "https://github.com/AdguardTeam/AdGuardHome/issues",
   "readme_url": "https://github.com/AdguardTeam/AdGuardHome#readme",
-  "description": "AdGuard Home - network-wide ad & tracker blocking.",
+  "description": "AdGuard Home 202 - network-wide DNS ad/tracker blocker with its own LAN address (macvlan 192.168.100.202), so port 53 never collides with the host resolver. This is the replacement for the old AdGuard-Home-203 container: same container, same config layout, only the address and the container name move to ...202. Config lives in appdata/adguard202/config/AdGuardHome.yaml (filters, rewrites, DNS settings, admin login), query log and stats in appdata/adguard202/workingdir/. First boot with an empty config opens the setup wizard on port 3000; after the wizard the UI moves to port 80 unless you keep 3000 in the YAML.",
   "donate": null,
   "requires": null,
   "paths": [
@@ -23,175 +23,92 @@
       "name": "Opt Adguardhome Conf",
       "host": "/mnt/appdata/appdata/adguard202/config",
       "container": "/opt/adguardhome/conf",
-      "description": "",
+      "description": "Holds AdGuardHome.yaml - filters, rewrites, upstream DNS and the admin account. Copy this folder from the old node to keep your rules.",
       "required": true
     },
     {
       "name": "Opt Adguardhome Work",
       "host": "/mnt/appdata/appdata/adguard202/workingdir",
       "container": "/opt/adguardhome/work",
-      "description": "",
+      "description": "Query log, statistics and filters cache. Safe to start empty - AdGuard recreates it.",
       "required": true
     }
   ],
   "ports": [
     {
-      "name": "Port 3000/tcp",
+      "name": "WebUI (setup + admin)",
       "host": "3000",
       "container": "3000",
       "protocol": "tcp",
-      "description": "",
+      "description": "Setup wizard on first boot; the admin UI listens here too while the YAML keeps http address 0.0.0.0:3000.",
       "required": true,
       "mask": false
     },
     {
-      "name": "Port 3000/udp",
-      "host": "3000",
-      "container": "3000",
-      "protocol": "udp",
-      "description": "",
-      "required": true,
-      "mask": false
-    },
-    {
-      "name": "Port 443/tcp",
-      "host": "443",
-      "container": "443",
-      "protocol": "tcp",
-      "description": "",
-      "required": false,
-      "mask": false
-    },
-    {
-      "name": "Port 443/udp",
-      "host": "443",
-      "container": "443",
-      "protocol": "udp",
-      "description": "",
-      "required": false,
-      "mask": false
-    },
-    {
-      "name": "Port 53/tcp",
+      "name": "DNS TCP",
       "host": "53",
       "container": "53",
       "protocol": "tcp",
-      "description": "",
+      "description": "Plain DNS over TCP.",
       "required": false,
       "mask": false
     },
     {
-      "name": "Port 53/udp",
+      "name": "DNS UDP",
       "host": "53",
       "container": "53",
       "protocol": "udp",
-      "description": "",
+      "description": "Plain DNS over UDP - the one your clients use.",
       "required": false,
       "mask": false
     },
     {
-      "name": "Port 5443/tcp",
-      "host": "5443",
-      "container": "5443",
-      "protocol": "tcp",
-      "description": "",
-      "required": false,
-      "mask": false
-    },
-    {
-      "name": "Port 5443/udp",
-      "host": "5443",
-      "container": "5443",
-      "protocol": "udp",
-      "description": "",
-      "required": false,
-      "mask": false
-    },
-    {
-      "name": "Port 6060/tcp",
-      "host": "6060",
-      "container": "6060",
-      "protocol": "tcp",
-      "description": "",
-      "required": false,
-      "mask": false
-    },
-    {
-      "name": "Port 67/udp",
-      "host": "67",
-      "container": "67",
-      "protocol": "udp",
-      "description": "",
-      "required": false,
-      "mask": false
-    },
-    {
-      "name": "Port 68/udp",
-      "host": "68",
-      "container": "68",
-      "protocol": "udp",
-      "description": "",
-      "required": false,
-      "mask": false
-    },
-    {
-      "name": "Port 80/tcp",
+      "name": "HTTP UI",
       "host": "80",
       "container": "80",
       "protocol": "tcp",
-      "description": "",
+      "description": "Where the admin UI moves after the setup wizard (default in a fresh YAML).",
       "required": false,
       "mask": false
     },
     {
-      "name": "Port 853/tcp",
+      "name": "DNS-over-HTTPS",
+      "host": "443",
+      "container": "443",
+      "protocol": "tcp",
+      "description": "DoH endpoint (only if enabled in AdGuardHome.yaml).",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "DNS-over-QUIC",
+      "host": "5443",
+      "container": "5443",
+      "protocol": "udp",
+      "description": "DoQ endpoint (only if enabled).",
+      "required": false,
+      "mask": false
+    },
+    {
+      "name": "DNS-over-TLS",
       "host": "853",
       "container": "853",
       "protocol": "tcp",
-      "description": "",
-      "required": false,
-      "mask": false
-    },
-    {
-      "name": "Port 853/udp",
-      "host": "853",
-      "container": "853",
-      "protocol": "udp",
-      "description": "",
+      "description": "DoT endpoint (only if enabled).",
       "required": false,
       "mask": false
     }
   ],
   "variables": [
     {
-      "name": "TCP_PORT_3000",
-      "key": "TCP_PORT_3000",
-      "value": "3000",
-      "description": "",
+      "name": "TZ",
+      "key": "TZ",
+      "value": "Asia/Ho_Chi_Minh",
+      "description": "Timezone for log timestamps.",
       "required": false,
       "mask": false,
       "display": "advanced",
-      "default": "3000"
-    },
-    {
-      "name": "TCP_PORT_53",
-      "key": "TCP_PORT_53",
-      "value": "53",
-      "description": "",
-      "required": false,
-      "mask": false,
-      "display": "advanced",
-      "default": "53"
-    },
-    {
-      "name": "UDP_PORT_53",
-      "key": "UDP_PORT_53",
-      "value": "53",
-      "description": "",
-      "required": false,
-      "mask": false,
-      "display": "advanced",
-      "default": "53"
+      "default": "Asia/Ho_Chi_Minh"
     }
   ],
   "devices": [],
